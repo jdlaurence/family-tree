@@ -26,7 +26,7 @@ export function createPanel(root, family, handlers = {}) {
     if (p.bio.trim()) scroll.appendChild(section("About", md(p.bio), "panel-bio"));
     if (p.facts.length) {
       const ul = h("ul", "panel-facts-list");
-      for (const f of p.facts) ul.appendChild(h("li", null, md(f, true)));
+      for (const f of p.facts) { const li = h("li"); li.appendChild(md(f, true)); ul.appendChild(li); }
       scroll.appendChild(section(p.facts.length === 1 ? "Fun fact" : "Fun facts", ul, "panel-facts"));
     }
     if (p.stories.length) {

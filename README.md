@@ -74,7 +74,8 @@ Notes:
 ### Photos
 
 Put a photo in `photos/` and reference the filename with `photo:`. Square-ish JPEGs around
-400×400 pixels look best and keep the site fast; the site crops them into circles automatically.
+400×400 pixels look best and keep the site fast; the site crops them into circles automatically
+and shows every photo in black and white, so color photos can be added as they are.
 People without a photo get a tasteful circle with their initials.
 
 ### Linking to a person

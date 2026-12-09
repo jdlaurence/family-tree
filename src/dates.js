@@ -8,7 +8,9 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
 export function parseDate(input) {
   if (input === undefined || input === null || input === "") return null;
   if (input instanceof Date) {
-    return { year: input.getFullYear(), month: input.getMonth() + 1, day: input.getDate(), approx: false, raw: input.toISOString().slice(0, 10) };
+    // YAML turns an unquoted 1965-04-04 into a Date at midnight UTC, so read it back in UTC;
+    // local-time getters would show the day before anywhere west of Greenwich.
+    return { year: input.getUTCFullYear(), month: input.getUTCMonth() + 1, day: input.getUTCDate(), approx: false, raw: input.toISOString().slice(0, 10) };
   }
   const raw = String(input).trim();
   if (!raw) return null;

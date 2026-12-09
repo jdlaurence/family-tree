@@ -15,6 +15,11 @@ export function renderTree(viewport, family, layout, handlers = {}) {
   viewport.textContent = "";
 
   const defs = el("defs", {}, viewport);
+  // Every photo is shown in black and white, whatever the file looks like. This is an SVG
+  // filter rather than CSS because CSS filters on elements inside an SVG are unreliable in Safari.
+  // sRGB keeps the tones identical to the CSS grayscale() used in the side panel.
+  const bw = el("filter", { id: "photo-bw", "color-interpolation-filters": "sRGB" }, defs);
+  el("feColorMatrix", { type: "saturate", values: 0 }, bw);
   const gLinks = el("g", { class: "links" }, viewport);
   const gCouples = el("g", { class: "couples" }, viewport);
   const gNodes = el("g", { class: "nodes" }, viewport);
@@ -30,13 +35,15 @@ export function renderTree(viewport, family, layout, handlers = {}) {
     const stem = el("path", { class: "link stem", d: `M${u.x} ${u.dropFrom} V${u.busY}` }, gLinks);
     linkEls.push({ el: stem, union: u, child: null });
     for (const cid of u.children) {
-      const cx = layout.positions.get(cid).x;
+      // Draw to where the child actually is: usually the next row, but further down when
+      // the layout could not keep this parent directly above this child.
+      const { x: cx, y: cy } = layout.positions.get(cid);
       const dx = cx - u.x;
       let d;
-      if (Math.abs(dx) < r + 1) d = `M${u.x} ${u.busY} V${u.childTop}`;
+      if (Math.abs(dx) < r + 1) d = `M${u.x} ${u.busY} V${cy}`;
       else {
         const dir = Math.sign(dx);
-        d = `M${u.x} ${u.busY} H${cx - dir * r} Q${cx} ${u.busY} ${cx} ${u.busY + r} V${u.childTop}`;
+        d = `M${u.x} ${u.busY} H${cx - dir * r} Q${cx} ${u.busY} ${cx} ${u.busY + r} V${cy}`;
       }
       const path = el("path", { class: "link drop", d }, gLinks);
       linkEls.push({ el: path, union: u, child: cid });
@@ -64,7 +71,7 @@ export function renderTree(viewport, family, layout, handlers = {}) {
       el("circle", { cx: 0, cy: R, r: R - 2.5 }, clip);
       const img = el("image", {
         href: `photos/${encodeURIComponent(p.photo)}`, x: -(R - 2.5), y: 2.5, width: 2 * R - 5, height: 2 * R - 5,
-        preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#clip-${p.id})`,
+        preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#clip-${p.id})`, filter: "url(#photo-bw)",
       }, g);
       img.addEventListener("error", () => { img.remove(); placeholder(g, p, R); }, { once: true });
     } else placeholder(g, p, R);

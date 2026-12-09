@@ -23,31 +23,504 @@
 #    bio         Markdown paragraphs
 #    facts       list of short fun facts
 #    stories     list of { title, told_by, date, text }
+#
+#  Where this came from
+#    Most of the Laurence side was entered in November 2026 from four family
+#    papers. Their photographs and full transcriptions are in documents/:
+#      • "The History of My Family", Robin Laurence's school report, May 16, 1983
+#      • "The Haase Family Tree", a typed outline from about 1978
+#      • "Tableau Généalogique — Lorance", the Laurence line back to Normandy
+#      • a page of handwritten Schutz family notes dated December 26, 2015
+#    Names and dates follow those papers. "# CHECK" marks places where the
+#    papers disagree with each other or are hard to read; documents/README.md
+#    lists them all.
+#
+#    The tree shows the direct line only: the ancestors of Anna and J.D. back
+#    to their great-great-great-grandparents, plus the aunts, uncles and
+#    spouses of the most recent generations. The papers record much more (the
+#    Laurence line back to 1673 and about a hundred Haase cousins), and all of
+#    it is in documents/transcriptions/ if a branch is ever wanted here.
+#
+#    Women in the older generations are listed under the name the papers give
+#    them, which is usually their birth name.
+#
+#    People born before about 1915 with no death date in the papers are marked
+#    "deceased: true". Replace that with "died: <date>" when the date is known.
+#
+#  One piece of YAML shorthand is used below: a story marked "&some-name" can be
+#  shown on a second person's page by writing "- *some-name" in their stories.
 # ─────────────────────────────────────────────────────────────────────────────
 
 title: The Laurence–Chasen Family
 
 people:
 
-  # ── Laurence side ──────────────────────────────────────────────────────────
+  # ── The Haase family ───────────────────────────────────────────────────────
+  #    From "The Haase Family Tree" (about 1978): Annabelle's parents and
+  #    grandparents.
+
+  - id: carsten-haase
+    name: Carsten Haase
+    born: 1818
+    born_place: Germany
+    died: 1872-12-07
+    died_place: North Bergen, New Jersey
+    tagline: Farmed what is now 90th Street in North Bergen
+    bio: |
+      Born in Germany. He was a prosperous widower when he married Henrietta Hoyer in the United States, and about 1860 they came to North Bergen, New Jersey, to farm. He died at 54 after a long illness and is buried in Hoboken Cemetery, North Bergen.
+    spouses:
+      - id: henrietta-hoyer
+        married: c. 1860
+    stories:
+      - &haase-history
+        title: Carsten and Henrietta, from “The Haase Family Tree”
+        date: c. 1978
+        text: |
+          Henrietta was baptized and confirmed in a protestant church in Cuxhaven and came to the United States at the age of 17. Carsten Haase was a prosperous widower when he married Henrietta Hoyer. While they were both born in Germany, they were married here. They came to North Bergen, New Jersey, to farm the area that is now 90th Street, about 1860.
+
+          Carsten Haase died at the age of 54 after a long illness. He is buried in Hoboken Cemetery, North Bergen.
+
+          Henrietta was a young widow with 5 children when Carsten died. When the children were young they had played with gold pieces. But times changed with the early death of their father.
+
+          Henrietta spent the last years of her life at Haase Point, North Bergen with her son Franklin and his family. She died of a stroke, and is also buried in Hoboken Cemetery.
+
+          According to Clara Gerrity's recollections of her grandmother, Henrietta was slim and of medium height. She was refined and soft spoken. She enjoyed good music, was an excellent cook and coffee-cake baker. She knitted socks and lace on steel needles. She was a seamstress by trade.
+
+  - id: henrietta-hoyer
+    name: Henrietta Emelie Carolyn Hoyer
+    born: 1831-02-17                 # CHECK: the Haase outline says Nov. 17, 1831
+    born_place: Cuxhaven (Homburg), Germany
+    died: 1914-02-11
+    died_place: Haase Point, North Bergen, New Jersey
+    tagline: Seamstress from Cuxhaven who came to America at 17
+    bio: |
+      Baptized and confirmed in a Protestant church in Cuxhaven, she came to the United States at 17 and was a seamstress by trade. She was left a widow with five children in 1872, and spent the last years of her life at Haase Point, North Bergen, with her son Franklin and his family. She is buried in Hoboken Cemetery, North Bergen.
+
+      Her birthday is February 17, 1831 in two of the family papers and November 17, 1831 in a third.
+    facts:
+      - She knitted socks and lace on steel needles.
+      - Her granddaughter Clara remembered her as an excellent cook and coffee-cake baker.
+    stories:
+      - *haase-history
+
+  - id: william-henry-haase
+    name: William Henry Haase
+    born: 1865-01-24
+    died: 1929-03-02
+    parents: [carsten-haase, henrietta-hoyer]
+    tagline: Ran a vegetable truck farm in Spring Valley, New Jersey
+    bio: |
+      He and his wife Anna ran a vegetable truck farm in Spring Valley, New Jersey, now part of Paramus, where their eight children grew up. Their daughter Annabelle remembered them as "a little strict". The large farmhouse on Spring Valley Road was still standing in 1983, in use as a church parish hall.
+    spouses:
+      - id: anna-barre
+
+  - id: anna-barre
+    name: Anna Elizabeth Barre
+    born: 1863-04-04
+    died: 1932-10-04
+
+  - id: annabelle-haase
+    name: Annabelle Laurence
+    birth_name: Haase
+    born: 1904-10-06                 # typed 1903 in the Haase outline, corrected by hand to 1904
+    born_place: Spring Valley (now Paramus), New Jersey
+    deceased: true
+    parents: [william-henry-haase, anna-barre]
+    tagline: Youngest of eight, raised on a truck farm in Spring Valley
+    bio: |
+      The youngest of eight children, she was born, raised and married in her parents' farmhouse in Spring Valley, New Jersey, now part of Paramus. She went to a one-room schoolhouse and then to Hackensack High School.
+
+      Her first job was in a law office in Hackensack; she later worked for Public Service, for a publishing company and, after her marriage, for General Foods in New York. From 1934 until 1958 she kept the records and did the secretarial work for her husband's valve company.
+    facts:
+      - To get to high school she rode her bicycle to the trolley car, then took the trolley the rest of the way.
+      - As a child she picked beans and weeded on her parents' vegetable farm.
+      - Rodolphe recalled that when they were courting she "used to hit him under the table with her feet."
+    stories:
+      - title: "“The History of My Family”, chapter II: Annabelle Haase"
+        told_by: Robin Laurence
+        date: 1983-05-16
+        text: |
+          Grandma was also the youngest child of a large family. She and her seven brothers and sisters grew up on a farm in Spring Valley, New Jersey, now a part of Paramus. Their large farmhouse, where she was born, raised and married, still stands on Spring Valley Road and is now a church parish hall.
+
+          As a child, Grandma picked beans and weeded on the vegetable truck farm run by her parents and played with the neighbors' children. She attended a one-room schoolhouse and, later, went to Hackensack High School. To get to high school, she would ride her bicycle to the trolley car, which she would then ride the rest of the way.
+
+          Grandma remembers her parents being "a little strict", yet they allowed her to go to work out of town after high school. Except for a few church socials and school, she spent much of her young life on the farm.
+
+          Her first job was in a law office in Hackensack. Later, she worked for Public Service, also in Hackensack, and at Stimmons, Bordman Publishing Company. After she was married, she worked for General Foods in New York, for a while.
+      - &rodolphe-and-annabelle
+        title: "“The History of My Family”, chapter III: Rodolphe and Annabelle Laurence"
+        told_by: Robin Laurence
+        date: 1983-05-16
+        text: |
+          In the fall of 1925, Rudy Laurence and Annabelle Haase met on a tennis court on Fairmont Avenue in Hackensack. My grandfather still remembers the names of the other two couples they were with when they went out for ice cream at "Goo Heaven" after tennis. He recalls, also, that Grandma used to hit him under the table with her feet.
+
+          After they were married, one year later, they rented an apartment on 157th street, near Broadway, in New York City. The next year, they moved to an apartment in the family home in River Edge. Grandpa continued working at the Automatic Switch Company and attending Cooper Union at night, where he was working towards his Electrical Engineering degree, until 1928.
+
+          In May of 1928, Grandpa started The Electric Valve Company. At the time, talking movies were new and directors were having trouble with people walking onto the set in the middle of shooting. For Paramount's Astoria Movie House, Grandpa designed and installed special locks that were controlled by a panel on the director's lap. In the early thirties, partly because of the Depression, the business "went bad." For about six months in 1933, he developed solenoid valves for Charles Englehard, Incorporated, in Newark.
+
+          It was also in 1933 that my grandparents bought their own house, in Cresskill. Around 1934, Grandpa began working on his own again, this time in the cellar of their house. In 1936, his valve company began officially as the R.G. Laurence Company, Incorporated. The business was later moved to a small building on Highwood Avenue in Tenafly, and then, in 1956, to North Summit Street. World War Two gave the business a big boost. The company furnished many valves for ammunition plants, smokeless powder plants, Air Force bases and the Navy. From 1934 until 1958, Grandma helped out with the business, keeping records and doing secretarial work.
+
+          In 1936, their first son, George Stuart Laurence, was born. Six years later, he was followed by Ronald Bruce Laurence, my father. As a family, they would often vacation in Asbury Park, Point Pleasant, or at Shadow Lake in Oakland. In September of 1947, they bought a summer home on West Point Island, off of Lavallette, New Jersey. Two years later, they moved across the street to a waterfront home. They would usually spend weekends here, swimming, fishing, crabbing and taking boat rides in their wooden motor boat with their dog, Chummy.
+
+          A short time after my grandfather retired, in 1975, Grandma and Grandpa purchased a condominium and moved to Lake Park, Florida.
+
+  # ── The Laurence line ──────────────────────────────────────────────────────
+  #    From the "Tableau Généalogique — Lorance" and the pedigree charts in
+  #    Robin Laurence's 1983 report. The earlier Quebec generations are
+  #    summarized in Jean-Baptiste's bio.
+
+  - id: jean-baptiste-laurence
+    name: Jean-Baptiste Laurence
+    deceased: true
+    tagline: Sixth generation of a Quebec line that began in Normandy
+    bio: |
+      Married Virginie Aubertin in the 1840s at a place the *Tableau Généalogique* spells "St-Barnadas-du-Sud" (probably Saint-Barnabé-Sud, Quebec). The date is faint on the family's copy: it is the 25th or 26th of April, and the last digit of the year did not print.
+
+      The *Tableau Généalogique* carries his line back five more generations in Quebec, each recorded by a marriage:
+
+      - his parents, Jérémie Laurence and Marie-Lucie Richard, married at St-Hyacinthe on July 12, 1819
+      - Marc Lorance-Laurence and Cecile Riel dite L'Irlande, at Lavaltrie on November 19, 1781
+      - Jean-Baptiste Lorance and Marie-Josephte Bourdon, at "Lanorie" on November 13, 1747
+      - Nicolas Lorance and Marie-Madeleine Migneron, at St-Sulpice on January 24, 1708
+      - Noël Lorance and Isabelle Bertault, at Boucherville on November 6, 1673
+
+      That first Noël was the son of Noël Lorance and Marie Biat (or Biart) "of Parc D'Anxtot, Normandy, France". The family name was Lorance until Marc's generation.
+    spouses:
+      - id: virginie-aubertin
+        married: c. 1845             # CHECK: "2? April 184?" on the tableau
+
+  - id: virginie-aubertin
+    name: Virginie Aubertin
+    deceased: true
+
+  - id: paul-plouin
+    name: Paul Plouin
+    deceased: true
+    spouses:
+      - id: caroline-mercier
+
+  - id: caroline-mercier
+    name: Caroline Mercier
+    deceased: true
+
+  - id: adolphe-laurence
+    name: Joseph Antoine Adolphe Laurence
+    nickname: Rodolphe
+    short_name: Adolphe Laurence
+    deceased: true
+    parents: [jean-baptiste-laurence, virginie-aubertin]
+    tagline: Dry-goods salesman who travelled Quebec's lumber camps by sleigh
+    bio: |
+      A salesman for a dry goods company in Montreal. He spent much of his time visiting lumber camps, travelling from place to place on a sleigh in a big beaver coat with a collar that went above his ears, and was home only on weekends, if at all.
+
+      He and Marie-Azélie had six children. In May 1920 the family hired a freight car for their furniture and moved to New Jersey. They rented in Woodbridge for six months, then bought a large house with a tower on Kinderkermack Road in River Edge.
+
+      They were married in the cathedral in Montreal on May 17. The 1983 family chart gives the year as 1888; on the family's faint copy of the *Tableau Généalogique* it could also be read as 1883.
+    spouses:
+      - id: marie-azelie-plouin
+        married: 1888-05-17          # CHECK: the tableau may read 1883
+
+  - id: marie-azelie-plouin
+    name: Marie-Azélie Plouin        # CHECK: Plouin in the 1983 chart; Blouin is the usual Quebec spelling
+    deceased: true
+    parents: [paul-plouin, caroline-mercier]
+    bio: |
+      Her youngest son, Rodolphe, remembered her as somewhat "sickly".
+
+      Her surname is written Plouin in the 1983 family chart. The first letter did not print on the family's copy of the *Tableau Généalogique*, and Blouin is the more usual Quebec spelling.
+
+  - id: rodolphe-laurence
+    name: Joseph Rodolphe Gabriel Laurence
+    nickname: Rudy
+    short_name: Rodolphe Laurence
+    born: 1902-02-19
+    born_place: Montreal, Canada
+    deceased: true
+    parents: [adolphe-laurence, marie-azelie-plouin]
+    tagline: Montreal-born founder of the R.G. Laurence Company
+    bio: |
+      Born in Montreal, the youngest of six children. He came to New Jersey with his family in May 1920, worked for Crum and Foster, Warner Sugar, Western Electric and the Automatic Switch Company, and studied at night at City College of New York and then at Cooper Union, where he worked towards an electrical engineering degree until 1928.
+
+      In May 1928 he started The Electric Valve Company. In the early thirties, partly because of the Depression, the business "went bad", and around 1934 he began again in the cellar of his house in Cresskill. In 1936 the firm became the R.G. Laurence Company, Incorporated. It later moved to Highwood Avenue in Tenafly and, in 1956, to North Summit Street.
+
+      He retired in 1975 and moved with Annabelle to Lake Park, Florida.
+    facts:
+      - As a boy he had a Shetland pony "right from the boat", about three feet high, who was "so clever you could talk to him and he would answer."
+      - For Paramount's Astoria studio he designed door locks controlled from a panel on the director's lap, to stop people walking onto the set during the first talking pictures.
+      - He met Annabelle on a tennis court on Fairmont Avenue in Hackensack in the fall of 1925.
+    spouses:
+      - id: annabelle-haase
+        married: 1926-09-25
+    stories:
+      - title: "“The History of My Family”, chapter I: (Joseph) Rodolphe Gabriel Laurence"
+        told_by: Robin Laurence
+        date: 1983-05-16
+        text: |
+          Rodolphe G. Laurence, the youngest of six children, was born on February 19, 1902 in Montreal, Canada. He remembers his mother as being somewhat "sickly" and that his father, a salesman for a dry goods company, was home only on the weekends, if at all. His father, who spent much time visiting lumber camps and other areas averaging -20 F, had a big beaver coat with a large collar that went above his ears and traveled from place to place on a sleigh.
+
+          Although all of his brothers and sisters had been sent to boarding school, Grandpa lived at home during his youth. When he entered the Friars' School in the fourth grade, he "knew more than the kids (who had been at school all along)." The woman who lived upstairs had taught him writing, reading and arithmetic. He went to high school in an academy in Montreal, where he learned a little English, and had just begun attending McGill prep school when his family moved to the United States.
+
+          As he was growing up, Grandpa's family spent summers at the shore. Their first summer home was on the western part of the island, (Montreal), on the Prairie River, (part of the St. Lawrence River). Later, they spent their summers, (June through September, the only time without snow), in Cartierville. Grandpa describes this as the "nicest experience we ever had." They would go swimming and row boating and play croquet next door. They had a tennis court and a pony barn and always did a lot of entertaining. He remembers his older sisters going to regattas and Saturday night dances at the Yacht Club. Grandpa had a Shetland pony "right from the boat" who stood only about three feet high. He was not tame, yet Grandpa claims that he was "so clever you could talk to him and he would answer." They later sold him and bought another pony, which they sold in 1915 when they bought their first Ford.
+
+          One of Grandpa's sisters, Juliette, married an American in 1914. When World War One broke out, Aunt Julie's husband returned to the United States and she accompanied him. They were staying on Madison Avenue in New York City when, in 1919, Grandpa and his mother and sister came down to visit. They liked it so much that they convinced the rest of the family to move. In May of 1920, they hired a freight car for all of their furniture and belongings and came to New Jersey. For six months they rented a place in Woodbridge, while they looked for a house "with many rooms." They bought a large home on Kinderkermack Road in River Edge, complete with a tower and a backyard that contained the entrance to a tunnel leading to the Hackensack River, probably used by runaway slaves as part of the Underground Railroad.
+
+          Grandpa worked for Crum and Foster, an insurance company, in 1920, and then for Warner Sugar Company, while he went to night school at City College of New York. In 1924, he began working at Western Electric, where they tested the first dial telephone, on Broad Street in New York.
+      - *rodolphe-and-annabelle
+
+  # ── The Schutz and Grabau families ─────────────────────────────────────────
+  #    From Robin Laurence's 1983 report and the 2015 Schutz notes. The report's
+  #    family chart notes "Records lost (burned) during war" for the generation
+  #    before Andrew Grabau and Bertha Schiller.
+
+  - id: louis-henry-schutz
+    name: Louis Henry Schutz
+    born: 1881
+    born_place: at sea, on the ship from Germany to the United States
+    died: 1944
+    died_place: Bronx, New York
+    tagline: Weaver and inventor, born at sea between Germany and America
+    bio: |
+      Born on the ship his parents were taking from Germany to the United States. He was a weaver, and his son remembered him and his wife as "wonderful people". He worked on several inventions for many years.
+    facts:
+      - He designed and patented the bands with ships' names for Navy hats. Before that, the hats had been plain.
+    spouses:
+      - id: matilda-velden
+        married: 1907
+    stories:
+      - title: Notes on the Schutz name
+        date: 2015-12-26
+        text: |
+          A page of handwritten family notes dated December 26, 2015 records a few things about the Schutz family's origins. It does not say who was speaking, or exactly which ancestor is meant.
+
+          - The name was originally **Schütz**.
+          - Beside the word "Grandfather" is a place name written as it sounded, "Gronungung" or "Kronungung", with "Bavaria" and "Franken" (Franconia).
+          - "Stone cutter."
+          - "Gravestone in Bronx."
+
+  - id: matilda-velden
+    name: Matilda Velden
+    deceased: true
+    bio: |
+      Born in the Bronx; her father died before his last child was born. She was a housewife, and she and Louis raised five children. Her grandchildren visited her house in the Bronx once a month and on holidays, when there were usually many relatives there.
+
+  - id: louis-joseph-schutz
+    name: Louis Joseph Schutz
+    nickname: Pop Pop
+    short_name: Louis Schutz
+    born: 1912-03-27
+    born_place: Bronx, New York
+    deceased: true
+    parents: [louis-henry-schutz, matilda-velden]
+    tagline: Bronx-born electrician who never charged a friend for a favor
+    bio: |
+      One of five children, born in the Bronx and trained as an electrician. Before his marriage he worked for S.J. O'Brien, an electrical and refrigeration company in Manhattan. He then worked in maintenance at the Barbizon Plaza Hotel and as an electrician at Federal Shipbuilding, Margon Corporation and Inland Steel, always with a second job at night while his children were growing up. He retired in 1977.
+
+      He and Greta raised a daughter, Lois, and a son born four years after her, in an apartment on Virginia Avenue in Jersey City.
+    facts:
+      - By his own account he was a "monster" as a child and the "worst kid in the Bronx".
+      - All his life he did odd jobs, small and large, for friends, relatives, neighbors and friends of friends, and never charged for them.
+    spouses:
+      - id: greta-grabau
+        married: 1938-10-08
+    stories:
+      - title: "“The History of My Family”, chapter IV: Louis Joseph Schutz"
+        told_by: Robin Laurence
+        date: 1983-05-16
+        text: |
+          Pop Pop, as my mother's father is affectionately referred to by his five grandchildren, was born in the Bronx on a spring day in 1912. His mother had also been born in the Bronx, while his father was born on the ship his parents were taking to the United States from Germany. He never knew his grandparents, as his father's family "had passed away, I guess" and his mother's father died before his last child was born.
+
+          Pop Pop reports that he was a "monster" as a child and the "worst Kid in the Bronx." He was "high-strung" and often beat up his four brothers and sisters, although he was very inventive.
+
+          He describes his parents as "wonderful people." His mother was a housewife and his father was a weaver. His father designed and patented the bands with ships' names for Navy hats. (Previous to this, the hats had been plain.) He also worked on several inventions for many years.
+
+          Pop Pop received vocational training as an electrician. Prior to his marriage, he worked for S.J. O'Brien, an electrical and refrigeration company, in Manhattan.
+      - &louis-and-greta
+        title: "“The History of My Family”, chapter VI: Louis and Greta Schutz"
+        told_by: Robin Laurence
+        date: 1983-05-16
+        text: |
+          My grandmother was working as a governess, as she did from 1933 to 1938, when she met my grandfather. (He lived around the block from where she was working.) After five years, in 1938, they were married. They moved into one of four apartments owned by my grandmother's father on Virginia Avenue in Jersey City. Mi Mi's father continued to live downstairs until he died in 1959. He came up for dinner every night and Mi Mi took care of his apartment.
+
+          Mi Mi and Pop Pop had a daughter in 1941 and a son four years later. As the children went through school, Mi Mi took care of the apartments and was always home when they came home for lunch. The family could not go on many trips because of "Grandpa" living downstairs and because they never had a lot of money, but they went on "little trips that were always remembered." They often went to the park, played ball or went shopping together. They also went to their grandmother's house in the Bronx once every month and on holidays. There were usually many relatives there and the children enjoyed it very much.
+
+          Pop Pop worked at many jobs before he retired in 1977. He first worked in maintenance at the Barbizon Plaza Hotel, then as an electrician at Federal Shipbuilding, Margon Corporation, then Inland Steel. In addition, as the children were growing up, he always had a second job at night. He often worked sixteen hours a day.
+
+          Mi Mi and Pop Pop now spend a lot of time watching their grandchildren and helping others. For many years now, Mi Mi has volunteered in a nursing home one morning a week, teaching arts and crafts. Pop Pop does odd jobs, small and large, for friends, relatives, neighbors or friends of friends, as he has done all his life, never charging for his knowledgeable service.
+
+  - id: andrew-grabau
+    name: Andrew Grabau
+    died: 1959
+    died_place: Jersey City, New Jersey
+    tagline: Came from East Prussia in search of "wider opportunity"
+    bio: |
+      Born in East Prussia. He came to the United States in search of "wider opportunity", and once he had established himself he sent for the woman he had chosen to be his wife. He worked in chemical plants, and he and Bertha took in boarders until they were able to "move up the hill", away from the waterfront and docks where most of the immigrants lived and worked.
+
+      He came to own a building of four apartments on Virginia Avenue in Jersey City. His daughter Greta and her family lived upstairs; he came up for dinner every night until he died in 1959.
+    spouses:
+      - id: bertha-schiller
+        married: 1907
+    stories:
+      - title: Notes on East Prussia
+        date: 2015-12-26
+        text: |
+          A page of handwritten family notes dated December 26, 2015 ends with a few lines that seem to be about how the family's forebears came to be in East Prussia. The page does not name the family it means.
+
+          - "Mid 1700s — just before Amer. Revol."
+          - "Catholic Bishop in Salzburg, Austria — people in mtns out of control — becoming Lutheran — 20K people."
+          - "Russia, Poland, Lithuania."
+          - "Sigmund after WWII → West."
+
+  - id: bertha-schiller
+    name: Bertha Schiller
+    died: 1916
+    died_place: East Prussia
+    bio: |
+      Born in East Prussia. Andrew Grabau sent for her after he had settled in America; according to her daughter she was not ready to be married, but was obligated to come when the money was sent.
+
+      A few years later she went back to Europe with her two small children, Greta and Greta's older brother. She died there of tuberculosis in 1916, and the children were raised by their grandparents on their farm.
+
+  - id: greta-grabau
+    name: Greta Marie Schutz
+    birth_name: Grabau
+    nickname: Mi Mi
+    short_name: Greta Schutz
+    born: 1911-03-21
+    born_place: Jersey City, New Jersey
+    deceased: true
+    parents: [andrew-grabau, bertha-schiller]
+    tagline: Born in Jersey City, raised on a farm in East Prussia
+    bio: |
+      Born in Jersey City to immigrants from East Prussia. When she was two and a half her mother took her and her older brother back to Europe, where their mother died of tuberculosis. The two children were raised on their grandparents' farm, through the First World War, until they were old enough to return to their father.
+
+      She came back to America at fourteen. She worked as a governess from 1933 to 1938, married Louis Schutz, and looked after the family's four apartments on Virginia Avenue in Jersey City. For many years she volunteered one morning a week in a nursing home, teaching arts and crafts.
+    facts:
+      - She returned to the United States aboard the S.S. Reliance.
+      - Her granddaughter Robin, the first grandchild, gave her the name "Mi Mi".
+      - She always spoke of the place she grew up as Germany.
+    stories:
+      - title: "“The History of My Family”, chapter V: Greta Marie Grabau"
+        told_by: Robin Laurence
+        date: 1983-05-16
+        text: |
+          My mother's mother, who I named "Mi Mi" as a little girl and first grandchild, was born in America, but raised in Germany. Her father had come to the United States in search of "wider opportunity." After he established himself somewhat, he sent for the woman he has chosen to be his wife. She was not ready to be married, according to Mi Mi, but was obligated to come when the money was sent.
+
+          Mi Mi's parents worked hard, as they "wanted to improve themselves." Her father worked in chemical plants and they took in boarders. As things got better, they were able to "move up the hill", away from the waterfront and docks where most of the immigrants worked and lived.
+
+          A few years after she had left Germany, Mi Mi's mother was on her way back, but this time with two young children. Mi Mi was two and a half and her brother two years older, when they accompanied their mother to Europe, where she died of tuberculosis a few years later. The two children were raised by their grandparents on their farm until nine years later, when they were old enough to return to their father in America. Mi Mi remembers World War One with horror. She says that there were always soldiers coming and going and that they had to hide their food and belongings from them so that they would not be stolen. She recalls looking forward to returning to the United States, which she did at age fourteen aboard the S.S. Reliance. (I learned just recently that where they were living was actually not Germany then, but East Prussia. Mi Mi always refers to it as Germany, however.)
+      - *louis-and-greta
+
+  # ── The Laurence family ────────────────────────────────────────────────────
 
   - id: ronald-laurence
-    name: Ronald Laurence
-    born:                      # TODO
-    parents: []
+    name: Ronald Bruce Laurence
+    born: 1938-04-13
+    born_place: Englewood, New Jersey
+    parents: [rodolphe-laurence, annabelle-haase]
+    tagline: Engineer, sailor and second president of the R.G. Laurence Company
+    bio: |
+      Born at Englewood Hospital and raised in Cresskill, New Jersey, the second of two sons. He grew up in and around his father's valve company, going there after school and working there in the summers.
+
+      At Tenafly High School he played in the band and for musicals. He studied engineering at Stevens Institute of Technology in Hoboken, where he was on the squash and tennis teams, and graduated in 1959 as a member of Tau Beta Pi. After six months in the Army at Fort Dix he went to work full time for his father, became vice president at twenty-one, and was later licensed as a Professional Engineer. He became president of the R.G. Laurence Company when his father retired in 1975.
+    facts:
+      - He saw the birth of Rock 'n Roll in his last two years of high school and "thought it was kind of nutty."
+      - He joined the Lavallette Yacht Club in 1958 and bought his first boat, a Comet, the following winter.
+      - He started stamp collections for his children and taught Robin the flags of the world from the cover of an atlas.
     spouses:
       - id: lois-laurence
-        married:               # TODO
+        married: 1963-11-30
+    stories:
+      - title: "“The History of My Family”, chapter VII: Ronald Bruce Laurence"
+        told_by: Robin Laurence
+        date: 1983-05-16
+        text: |
+          My father was the second of two boys born to his parents. He was born in Englewood Hospital and raised in Cresskill. His family devoted most of their time to his father's business, so even as a child he would not go home, but to the business after school. His mother worked there as a secretary and he would help out with small odd jobs. As he grew up, he would spend his summers working there, also.
+
+          At Tenafly High School, he was very involved in extra-curricular activities. He was "heavily into music", (playing in the band and for musicals), he was the campaign manager for the successful candidate for Student Organization President in both his senior and junior years and as a senior he was head of the publicity committee, among other things. He saw the birth of Rock 'n Roll during his last two years of high school and "thought it was kind of nutty."
+
+          Daddy very much enjoyed spending weekends at the shore with his family and soon became an enthusiastic sailor. He joined the Lavallette Yacht Club in 1958 and bought his first boat, a Comet, the following winter.
+
+          His work in his father's valve company led Dad to pursue a career in Engineering at Stevens Institute of Technology in Hoboken. There he was a member of the squash and tennis teams and various clubs. He graduated in 1959, a member of "Tau Beta Pi", the national engineering honor society and was drafted into the Army. He served six months at Fort Dix and then went to work full time for his father. At age twenty-one, Daddy became vice president and, after six years of experience, became licensed as a Professional Engineer.
+      - &ronald-and-lois
+        title: "“The History of My Family”, chapter IX: Ronald and Lois Laurence"
+        told_by: Robin Laurence
+        date: 1983-05-16
+        text: |
+          My parents met on a blind date at a square dance. After they were married, they rented an apartment in Dumont. They had almost set the date for their marriage on the day that John F. Kennedy was assassinated, and therefore almost missed their wedding. They were "young and impressionable" and the assassination was "frightening" to them.
+
+          My mom worked for a few years as a child welfare social worker for the Division of Youth and Family Services, then, after I was born, she substituted in Tenafly schools.
+
+          When I was one year old, in 1966, we moved to Tenafly. Two years later, my brother, (Ronald, Jr.), was born. Since my grandparents lived relatively close, we saw them often. We spent weekends during the summer at the shore with my father's parents and we often visited Mi Mi and Pop Pop. My father traveled quite a lot within the United States, and we accompanied him whenever we could.
+
+          In 1975, my sister Amy was born. We were all excited about this gift that we received on Christmas Eve. Around this time, Watergate occurred. My mother recalls being very upset by this because she had had "the utmost confidence in the man (Nixon)." My father became president of the R.G. Laurence Company when his father retired, also in this year. We soon bought my grandparents' shore house, where we now spend summers and many weekends throughout the year.
 
   - id: lois-laurence
-    name: Lois Laurence
-    birth_name: Shutz
-    born:                      # TODO
+    name: Lois Janet Laurence
+    birth_name: Schutz
+    born: 1941-10-18
+    born_place: Jersey City, New Jersey
+    parents: [louis-joseph-schutz, greta-grabau]
+    tagline: Jersey City girl, Girl Scout leader and social worker
+    bio: |
+      The elder of two children, she grew up in her grandfather's building on Virginia Avenue in Jersey City, playing stick ball in the street and jumping rope in the backyard. She was very active at Snyder High School, and the highlight of those years for her was Luther League, through which she made friends from all over the state. She spent summers at camp as a lifeguard and waterfront director.
+
+      She worked her way through Wagner College on Staten Island and was president of her sorority, Alpha Omicron Pi, in her junior year. She then worked for a few years as a child welfare social worker for the Division of Youth and Family Services, and after Robin was born she substituted in the Tenafly schools.
+    facts:
+      - She was proud to receive the "Citizenship Award" when she graduated from eighth grade.
+      - She was listed in "Who's Who in American Colleges and Universities" when she graduated.
+      - She went from Brownie to Leader in the Girl Scouts.
+    stories:
+      - title: "“The History of My Family”, chapter VIII: Lois Janet Schutz"
+        told_by: Robin Laurence
+        date: 1983-05-16
+        text: |
+          My mom is the eldest of two children. She did not have many toys as a child, but instead played stick ball in the street and jumped rope in the backyard of their Jersey City apartment. She went to integrated schools and was very proud to receive the "Citizenship Award" when she graduated from eighth grade. She was very active in high school and got a gold key for her activities at Snyder High. The highlight of those years, for her, was Luther League, through which she met and made friends with people from all over the state. She was vice president of New Jersey Luther League during her freshman year in college. Another important part of her development was the opportunity to leave the city during the summer for camp, where she worked as a lifeguard and waterfront director. As she moved from Brownie through Senior and, eventually, Leader in Girl Scouting, she experienced many things for the first time and acquired new skills.
+
+          Mom worked her way through Wagner College on Staten Island as secretary to the chaplain, secretary to the director of the Sociology department and proctor of a dorm. Through her sorority, Alpha Omicron Pi, she made many friends, some of whom she still keeps in contact with. She was secretary of the sorority and president in her junior year, secretary of the Student Council and on the College Council. When she graduated, she was listed in "Who's Who in American Colleges and Universities." Mommy was in college during the Vietnam War and remembers the "big thing" was people going to Canada to avoid the draft.
+      - *ronald-and-lois
+
+  - id: robin-laurence
+    name: Robin Lyn Laurence
+    born: 1965-04-04
+    born_place: Englewood, New Jersey
+    photo: robin_laurence.png
+    parents: [ronald-laurence, lois-laurence]
+    tagline: Named for the first robin of spring
+    bio: |
+      Born at Englewood Hospital, the eldest of three, and raised in Tenafly, New Jersey, from the age of one.
+
+      In May 1983 she wrote "The History of My Family" for her U.S. History IV class, drawing on what her parents and all four grandparents told her. Most of what this site records about the Laurence, Haase, Schutz and Grabau families comes from that report.
+    facts:
+      - Her name was decided when her father saw the first robin of spring on the day she was born.
+      - In eighth grade she earned "First Class", then the highest award in Girl Scouting, and in 1983 the Gold Award that replaced it.
+      - With her Girl Scout troop she went camping, to dude ranches and to Mexico.
+    spouses:
+      - id: jeff-chasen
+        married:               # TODO
+    stories:
+      - title: "“The History of My Family”, chapter X: Robin Lyn Laurence"
+        told_by: Robin Laurence
+        date: 1983-05-16
+        text: |
+          On the fourth day of April in 1965, I was born in Englewood Hospital. My name was decided upon after my father saw the first robin of Spring on my birthday. I was relatively small when I was born, but that soon changed. By the time I was three, salespeople were nastily asking my mother why I was in a store and not in school.
+
+          Two months after my third birthday, I was no longer an only child. My brother and I fought a lot, the typical sibling rivalry. I was always older and bigger, and therefore the victor...until one day, about a year ago, I realized that my little brother was no longer little. He was taller and stronger, much stronger, than I, and I now had to look up to him.
+
+          As a family, we have always done many things together and my parents have made sure that we were exposed to a great variety of things. We traveled, visited one colonial village after another, took tennis, sailing and swimming lessons, went ice skating and sledding in the winter and camping and canoeing in the summer,...the list seems endless. We learned a lot about Geography from the stamp collections that Daddy started for us, and I remember him teaching me the flags of the world from the cover of an atlas he had.
+
+          I was never very aware of current events as I was growing up, but I do have one memory from the day Dwight Eisenhower died. Although I was only four, I remember seeing a big picture of his head on the news. The next event that I was aware of was probably Watergate. Everybody was always talking about it or referring to it and I could not figure out what it was. I was happy to see so many people concerned about the hostages in Iran, but I wondered why the situation was given so much publicity. I realized that it was very important, but I also knew that worse things happen every day.
+
+          My sister was born on December 24, 1975. We brought Christmas dinner to my mother in the hospital, where all of the babies had little Santa hats on. When Amy came home, I was like a second mother. By this time, I had about reached my present height, and when Mom, Amy and I went out, people often could not figure out the relationship between us.
+
+          Following in my mom's footsteps, I was, (and am), a Girl Scout. With my troop, I have gone camping, to dude ranches and to Mexico. In eighth grade, I achieved "First Class", (then, the highest award in Scouting), and was chosen to go to an international sailing festival. This year, I received the "Gold Award", (now the highest award). Also like Mom, I have always been active in school and community. I do not get anything done, unless I am busy.
+
+          Each of us in my family has our own interests and activities, yet we share many of them and enjoy doing things together. I love the way our "family" is not limited to the five of us, either. It encompasses extended family, neighbors and friends - from the world over.
 
   - id: rb-laurence
-    name: Ronald Bruce Laurence
+    name: Ronald Bruce Laurence Jr.
     nickname: R.B.
-    born:                      # TODO
+    short_name: R.B. Laurence
+    born: 1968-06-05
+    photo: rb_laurence.png
     parents: [ronald-laurence, lois-laurence]
     spouses:
       - id: bridgette-laurence
@@ -56,20 +529,15 @@ people:
   - id: bridgette-laurence
     name: Bridgette Laurence
     born:                      # TODO
+    photo: bridgette_laurence.png
 
   - id: amy-conroy
-    name: Amy Conroy
+    name: Amy Jeanne Conroy
     birth_name: Laurence
-    born:                      # TODO
+    born: 1975-12-24
     parents: [ronald-laurence, lois-laurence]
-
-  - id: robin-laurence
-    name: Robin Lynn Laurence
-    born: 1965-04-04
-    parents: [ronald-laurence, lois-laurence]
-    spouses:
-      - id: jeff-chasen
-        married:               # TODO
+    facts:
+      - She was born on Christmas Eve. Her family brought Christmas dinner to the hospital, where all of the babies had little Santa hats on.
 
   # ── Chasen side ────────────────────────────────────────────────────────────
 
@@ -89,7 +557,7 @@ people:
     name: Charles Mopsik
     nickname: Charlie
     born:                      # TODO
-  
+
   - id: matilda-mopsik
     name: Matilda Mopsik
     born:                      # TODO
@@ -112,7 +580,7 @@ people:
     spouses:
       - id: stan-mopsik
         married:               # TODO
-  
+
   - id: fred-chasen
     name: Frederick Chasen
     nickname: Fred
@@ -132,18 +600,21 @@ people:
     name: Jeffrey Martin Chasen
     nickname: Jeff
     born: 1966-09-03
+    photo: jeff_chasen.png
     parents: [fred-chasen, arlene-chasen]
 
   - id: maddie-chasen
     name: Madeleine Ann Chasen
     nickname: Maddie
     born:                      # TODO
+    photo: maddie_chasen.png
     parents: [fred-chasen, arlene-chasen]
 
   - id: dave-buckley
     name: David Paul Buckley
     nickname: Dave
     born:                      # TODO
+    photo: dave_buckley.png
     spouses:
       - id: maddie-chasen
         married:               # TODO

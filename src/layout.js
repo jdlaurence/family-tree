@@ -33,6 +33,26 @@ export function computeLayout(family, metrics = METRICS) {
       for (const c of u.children) if (gen.get(c) < g + 1) { gen.set(c, g + 1); changed = true; }
     }
   }
+  // Tighten: the pass above only pushes people down, so a branch whose known ancestry is
+  // shallow (in-laws, a spouse's parents) would float at the top, many rows above the children
+  // it connects to. Pull every couple down to sit directly above its children, and keep
+  // siblings in one row. If the data can't satisfy that (a marriage across generations),
+  // this never settles and the looser assignment above is kept.
+  const tight = new Map(gen);
+  let settled = false;
+  for (let pass = 0; pass < 500 && !settled; pass++) {
+    settled = true;
+    for (const u of unions) {
+      let g = Math.max(...u.partners.map(id => tight.get(id)));
+      if (u.children.length) {
+        const cg = Math.max(g + 1, ...u.children.map(c => tight.get(c)));
+        for (const c of u.children) if (tight.get(c) !== cg) { tight.set(c, cg); settled = false; }
+        g = cg - 1;
+      }
+      for (const id of u.partners) if (tight.get(id) !== g) { tight.set(id, g); settled = false; }
+    }
+  }
+  if (settled) for (const [id, g] of tight) gen.set(id, g);
   const maxGen = Math.max(...gen.values());
 
   // ── 2. Units per layer ───────────────────────────────────────────────────────
@@ -118,7 +138,10 @@ export function computeLayout(family, metrics = METRICS) {
       const key = desiredFn(u);
       if (key == null) { pending.push(u); continue; }
       if (groups.length === 0) groups.push({ key, items: [...pending, u] });
-      else groups.push({ key, items: [u] });
+      else {
+        groups[groups.length - 1].items.push(...pending); // unanchored units stay with the unit to their left
+        groups.push({ key, items: [u] });
+      }
       pending = [];
     }
     if (groups.length === 0) { packLayer(units); return units; }

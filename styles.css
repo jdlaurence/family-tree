@@ -120,6 +120,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 14px 20px;
   pointer-events: none;
+  /* Fade the tree out behind the title and search box so names never collide with them. */
+  background: linear-gradient(var(--paper) 55%, transparent);
 }
 .topbar > * { pointer-events: auto; }
 .topbar-left { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
@@ -178,8 +180,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 .person .placeholder .initials { font-family: var(--serif); font-size: 22px; fill: var(--ink-2); letter-spacing: .02em; }
 .person .placeholder.gender-f circle { fill: color-mix(in srgb, var(--paper-3) 70%, #d9b3a8); }
 .person .placeholder.gender-m circle { fill: color-mix(in srgb, var(--paper-3) 70%, #a9b7c4); }
-.person image { transition: filter .35s ease; }
-.person.deceased image { filter: saturate(.55) sepia(.25); }
 .person .name { font-family: var(--serif); font-size: 15.5px; font-weight: 500; fill: var(--ink); letter-spacing: -.005em; }
 .person .dates { font-family: var(--sans); font-size: 11.5px; fill: var(--ink-3); letter-spacing: .02em; }
 .person:hover .halo, .person:focus-visible .halo { opacity: .14; }
@@ -244,8 +244,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
   font-family: var(--serif); font-size: 42px; color: var(--ink-2);
 }
 .panel-photo.deceased { box-shadow: 0 0 0 3px var(--paper-2), 0 0 0 4.5px var(--line); }
-.panel-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.panel-photo.deceased img { filter: saturate(.6) sepia(.2); }
+.panel-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); } /* all photos are shown in black and white; the tree does the same in src/tree.js */
 .panel-name { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 27px; line-height: 1.15; letter-spacing: -.01em; font-variation-settings: "opsz" 72; }
 .panel-sub { margin: 6px 0 0; color: var(--ink-2); font-family: var(--serif); font-style: italic; font-size: 15px; }
 .panel-dates { margin: 16px auto 0; display: inline-grid; grid-template-columns: auto 1fr; gap: 5px 14px; text-align: left; font-size: 13.5px; }

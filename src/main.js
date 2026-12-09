@@ -68,7 +68,8 @@ async function boot() {
     const initial = location.hash.slice(1);
     if (initial && family.people.has(initial)) {
       fitAll(false);
-      select(initial, { center: true });
+      select(initial);          // opens the panel first, so the visible area is known
+      focusOn(initial, false);
     } else if (config.rootPersonId && family.people.has(config.rootPersonId)) {
       fitAll(false);
       const pos = layout.positions.get(config.rootPersonId);
@@ -101,15 +102,18 @@ async function boot() {
     tree.highlight(directLine(family, id), id);
     if (location.hash.slice(1) !== id) history.replaceState(null, "", `#${id}`);
     updateInset();
-    if (center) {
-      // If the whole tree fits beside the panel, keep it all in view; otherwise just bring this person into view.
-      if (zoom.fits(layout.bounds, isNarrow() ? 24 : 56)) fitAll();
-      else {
-        const pos = layout.positions.get(id);
-        zoom.ensureVisible(pos.x, pos.y + layout.metrics.nodeH / 2, isNarrow() ? 90 : 140);
-      }
-    }
+    if (center) focusOn(id);
     hover(null);
+  }
+
+  // If the whole tree fits beside the panel, keep it all in view; otherwise bring this person into view.
+  function focusOn(id, animate = true) {
+    if (zoom.fits(layout.bounds, isNarrow() ? 24 : 56)) { fitAll(animate); return; }
+    const pos = layout.positions.get(id);
+    const cy = pos.y + layout.metrics.nodeH / 2;
+    // Zoomed out too far to read names (a big tree fitted to the window): go to the person.
+    if (zoom.scale < 0.6) zoom.centerOn(pos.x, cy, 1, animate);
+    else zoom.ensureVisible(pos.x, cy, isNarrow() ? 90 : 140, animate);
   }
 
   function hover(id, g) {
