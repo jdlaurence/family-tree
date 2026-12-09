@@ -26,20 +26,21 @@
 #
 #  Where this came from
 #    Most of the Laurence side was entered in November 2026 from four family
-#    papers. Their photographs and full transcriptions are in documents/:
+#    papers. Their photographs and full transcriptions are kept privately in
+#    a documents/ folder that is not part of this repository:
 #      • "The History of My Family", Robin Laurence's school report, May 16, 1983
 #      • "The Haase Family Tree", a typed outline from about 1978
 #      • "Tableau Généalogique — Lorance", the Laurence line back to Normandy
 #      • a page of handwritten Schutz family notes dated December 26, 2015
 #    Names and dates follow those papers. "# CHECK" marks places where the
-#    papers disagree with each other or are hard to read; documents/README.md
-#    lists them all.
+#    papers disagree with each other or are hard to read; the README in that
+#    private folder lists them all.
 #
 #    The tree shows the direct line only: the ancestors of Anna and J.D. back
 #    to their great-great-great-grandparents, plus the aunts, uncles and
 #    spouses of the most recent generations. The papers record much more (the
 #    Laurence line back to 1673 and about a hundred Haase cousins), and all of
-#    it is in documents/transcriptions/ if a branch is ever wanted here.
+#    it is in the private transcriptions if a branch is ever wanted here.
 #
 #    Women in the older generations are listed under the name the papers give
 #    them, which is usually their birth name.
