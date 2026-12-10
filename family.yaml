@@ -112,9 +112,11 @@ people:
     tagline: Farmed what is now 90th Street in North Bergen
     bio: |
       Born in Germany. He was a prosperous widower when he married Henrietta Hoyer in the United States, and about 1860 they came to North Bergen, New Jersey, to farm. He died at 54 after a long illness and is buried in Hoboken Cemetery, North Bergen.
+
+      The wedding was probably in the 1850s. The 1983 family chart dates it "about 1860", but that is the year the Haase history gives for the move to North Bergen, and the Haase outline lists a daughter, Emma, and then a son born in 1860.
     spouses:
-      - id: henrietta-hoyer
-        married: c. 1860
+      - id: henrietta-hoyer          # no wedding date: the 1983 chart says "~1860", but the Haase outline lists a
+                                     # daughter and then a son born in 1860; "about 1860" is when they came to North Bergen
     stories:
       - &haase-history
         title: Carsten and Henrietta, from “The Haase Family Tree”
@@ -133,14 +135,16 @@ people:
   - id: henrietta-hoyer
     name: Henrietta Emelie Carolyn Hoyer
     born: 1831-02-17                 # CHECK: the Haase outline says Nov. 17, 1831
-    born_place: Cuxhaven (Homburg), Germany
+    born_place: Cuxhaven, Germany    # "Cuxhaven (Homburg)" in the papers; see her bio
     died: 1914-02-11
     died_place: Haase Point, North Bergen, New Jersey
     tagline: Seamstress from Cuxhaven who came to America at 17
     bio: |
       Baptized and confirmed in a Protestant church in Cuxhaven, she came to the United States at 17 and was a seamstress by trade. She was left a widow with five children in 1872, and spent the last years of her life at Haase Point, North Bergen, with her son Franklin and his family. She is buried in Hoboken Cemetery, North Bergen.
 
-      Her birthday is February 17, 1831 in two of the family papers and November 17, 1831 in a third.
+      Her birthday is February 17, 1831 on the history page of the Haase paper and in the 1983 family chart, and November 17, 1831 in the outline that follows the history page.
+
+      The papers give her birthplace as "Cuxhaven (Homburg)". That is almost certainly Hamburg: Cuxhaven belonged to the city-state of Hamburg until 1937.
     facts:
       - She knitted socks and lace on steel needles.
       - Her granddaughter Clara remembered her as an excellent cook and coffee-cake baker.
@@ -210,6 +214,8 @@ people:
           Grandma remembers her parents being "a little strict", yet they allowed her to go to work out of town after high school. Except for a few church socials and school, she spent much of her young life on the farm.
 
           Her first job was in a law office in Hackensack. Later, she worked for Public Service, also in Hackensack, and at Stimmons, Bordman Publishing Company. After she was married, she worked for General Foods in New York, for a while.
+      # CHECK: the report says George was born in 1936 and Ronald six years later, but Ronald was
+      # born in 1938. The note in brackets in the fifth paragraph is ours, not Robin's. Ask Ronald.
       - &rodolphe-and-annabelle
         title: "“The History of My Family”, chapter III: Rodolphe and Annabelle Laurence"
         told_by: Robin Laurence
@@ -223,7 +229,7 @@ people:
 
           It was also in 1933 that my grandparents bought their own house, in Cresskill. Around 1934, Grandpa began working on his own again, this time in the cellar of their house. In 1936, his valve company began officially as the R.G. Laurence Company, Incorporated. The business was later moved to a small building on Highwood Avenue in Tenafly, and then, in 1956, to North Summit Street. World War Two gave the business a big boost. The company furnished many valves for ammunition plants, smokeless powder plants, Air Force bases and the Navy. From 1934 until 1958, Grandma helped out with the business, keeping records and doing secretarial work.
 
-          In 1936, their first son, George Stuart Laurence, was born. Six years later, he was followed by Ronald Bruce Laurence, my father. As a family, they would often vacation in Asbury Park, Point Pleasant, or at Shadow Lake in Oakland. In September of 1947, they bought a summer home on West Point Island, off of Lavallette, New Jersey. Two years later, they moved across the street to a waterfront home. They would usually spend weekends here, swimming, fishing, crabbing and taking boat rides in their wooden motor boat with their dog, Chummy.
+          In 1936, their first son, George Stuart Laurence, was born. Six years later, he was followed by Ronald Bruce Laurence, my father. *[Ronald was born on April 13, 1938, so one of these two figures is off: either George was born about 1932, or Ronald followed two years later.]* As a family, they would often vacation in Asbury Park, Point Pleasant, or at Shadow Lake in Oakland. In September of 1947, they bought a summer home on West Point Island, off of Lavallette, New Jersey. Two years later, they moved across the street to a waterfront home. They would usually spend weekends here, swimming, fishing, crabbing and taking boat rides in their wooden motor boat with their dog, Chummy.
 
           A short time after my grandfather retired, in 1975, Grandma and Grandpa purchased a condominium and moved to Lake Park, Florida.
 
@@ -280,6 +286,8 @@ people:
       A carpenter, born on January 12, 1836 at Saint-Jean on the Île d'Orléans, just below Quebec City, the son of François Blouin (1810–1883) and Catherine Gosselin (1814–1883). He was baptized the next day; his godparents were Georges Genest and Justine Blouin.
 
       He married Caroline Mercier at Saint-Thomas in Montmagny on November 27, 1860, when he was 24 and she was 20. The Quebec records list four daughters born to them between 1861 and 1866, three of them entered only as "Marie"; Marie-Azélie is probably one of those.
+    # The three deaths in 1883 (his parents and Caroline's father) are not a copying slip: the
+    # database gives March 20, March 28 and August 22, 1883. Re-read on December 10, 2026.
     # CHECK: the family papers give only the names Paul Blouin and Caroline Mercier. This is the
     # one couple of those names in the Quebec database (nosorigines.qc.ca, record 2245250), and
     # their daughters are the right age for a bride of 1888, but no record found so far names
@@ -311,14 +319,16 @@ people:
     bio: |
       A salesman for a dry goods company in Montreal. He spent much of his time visiting lumber camps, travelling from place to place on a sleigh in a big beaver coat with a collar that went above his ears, and was home only on weekends, if at all.
 
-      He and Marie-Azélie had six children. In May 1920 the family hired a freight car for their furniture and moved to New Jersey. They rented in Woodbridge for six months, then bought a large house with a tower on Kinderkermack Road in River Edge.
+      He and Marie-Azélie had six children. In May 1920 the family hired a freight car for their furniture and moved to New Jersey. They rented in Woodbridge for six months, then bought a large house with a tower on Kinderkamack Road in River Edge.
 
-      They were married in the cathedral in Montreal on May 17. The 1983 family chart gives the year as 1888; on the family's faint copy of the *Tableau Généalogique* it could also be read as 1883. His birth date makes 1888 the likelier reading: in 1883 he would have been 17.
+      They were married in the cathedral in Montreal on May 17. The 1983 family chart gives the year as 1888; on the family's faint copy of the *Tableau Généalogique* it could also be read as 1883. Two things make 1888 the likelier reading. In 1883 he would have been 17. And his eldest daughter, Annette, who was godmother at her brother Rodolphe's baptism in February 1902, was about twelve then, so born about 1889 or 1890, a year or two after an 1888 wedding.
 
       That birth date, May 2, 1866, in Montreal, comes from a Social Security record in the name Rodolphe Antoine Laurence, son of Jean B. Laurence and Virginia Aubertin. The parents, the birthplace and the name the family called him all match, so the record is taken to be his. If it is, he was still living at the end of 1936 or later, when Social Security numbers were first issued, and had one from New York. When he died has not been found.
     spouses:
       - id: marie-azelie-blouin
-        married: 1888-05-17          # CHECK: the tableau may read 1883, when he would have been 17
+        married: 1888-05-17          # the 1983 chart; the tableau may read 1883, but he would have been 17 and their eldest child was born about 1889
+                                     # CHECK: Annette's age (twelve in 1902) is from the citizenship notes, which do not say where it comes from.
+                                     # If it is the 1901 census, that census gives full birth dates and should have Marie-Azélie's too.
 
   - id: marie-azelie-blouin
     name: Marie-Azélie Blouin        # Blouin on her son Rodolphe's 1902 baptism record; the 1983 chart wrote Plouin
@@ -339,7 +349,7 @@ people:
     name: Joseph Rodolphe Gabriel Laurence
     nickname: Rudy
     short_name: Rodolphe Laurence
-    born: 1902-02-19
+    born: 1902-02-19                 # the date he and the family used; his baptism record says the 18th (see his bio)
     born_place: Montreal, Canada
     died: 1994-01-24                 # from his Social Security record
     lived:
@@ -357,10 +367,12 @@ people:
       In May 1928 he started The Electric Valve Company. In the early thirties, partly because of the Depression, the business "went bad", and around 1934 he began again in the cellar of his house in Cresskill. In 1936 the firm became the R.G. Laurence Company, Incorporated. It later moved to Highwood Avenue in Tenafly and, in 1956, to North Summit Street.
 
       He retired in 1975 and moved with Annabelle to Lake Park, Florida. She died in November 1984. He died on January 24, 1994, a few weeks before his ninety-second birthday; his last address was still in Lake Park.
+
+      He and the family's papers give his birthday as February 19, 1902. The register of Saint-Jacques parish in Montreal, where he was baptized on February 23, says he was born on the 18th.
     facts:
       - As a boy he had a Shetland pony "right from the boat", about three feet high, who was "so clever you could talk to him and he would answer."
       - For Paramount's Astoria studio he designed door locks controlled from a panel on the director's lap, to stop people walking onto the set during the first talking pictures.
-      - He met Annabelle on a tennis court on Fairmont Avenue in Hackensack in the fall of 1925.
+      - He met Annabelle on a tennis court on Fairmount Avenue in Hackensack in the fall of 1925.
     spouses:
       - id: annabelle-haase
         married: 1926-09-25
@@ -390,7 +402,7 @@ people:
     born_place: Germany
     deceased: true
     bio: |
-      Louis Henry Schutz's father. He is named on Louis's 1906 marriage certificate and again on his 1944 death certificate, which says he was born in Germany. He and his wife brought Louis to New York as a baby, about 1882 or 1883. His grandson Louis never knew him.
+      Louis Henry Schutz's father. He is named on Louis's 1906 marriage certificate and again on his 1944 death certificate, which says he was born in Germany. He and his wife came to New York when Louis was a baby: the family's account is that Louis was born on the crossing, in August 1881, while his death certificate implies he was brought over about 1882 or 1883. His grandson Louis never knew him.
 
       The handwritten family notes of 2015 put the words "stone cutter", "Bavaria" and "Franken" beside "Grandfather" on the Schutz side. If that grandfather is John, the family came from Franconia, in northern Bavaria.
     spouses:
@@ -692,7 +704,7 @@ people:
       - place: San Francisco, California
         from: c. 1992
       - place: Seattle, Washington
-        from: c. 1995
+        from: c. 1994                # TODO confirm the year; Anna and J.D. were born in Seattle in January 1995
     photo: robin_laurence.png
     parents: [ronald-laurence, lois-laurence]
     tagline: Named for the first robin of spring
@@ -1042,7 +1054,7 @@ people:
       - place: San Francisco, California
         from: c. 1992
       - place: Seattle, Washington
-        from: c. 1995
+        from: c. 1994                # TODO confirm the year; Anna and J.D. were born in Seattle in January 1995
     photo: jeff_chasen.png
     parents: [fred-chasen, arlene-chasen]
     bio: |
@@ -1182,7 +1194,7 @@ places:
     note: Noël Lorance and Marie Biat, the earliest Laurence ancestors in the family papers, were "of Parc D'Anxtot, Normandy, France". Their son Noël married in Quebec in 1673. See [Jean-Baptiste Laurence](#jean-baptiste-laurence).
 
   # Europe
-  Cuxhaven (Homburg), Germany: [53.861, 8.694]
+  Cuxhaven, Germany: [53.861, 8.694]
   Bobruisk, Russia (now Babruysk, Belarus): [53.145, 29.225]
   Germany:
     at: [51.2, 10.4]

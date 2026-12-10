@@ -29,10 +29,10 @@ the site reflects the change. Every push is checked automatically; if something 
 Each person is one block under `people:`. Only `id` and `name` are required.
 
 ```yaml
-  - id: lois-laurence                # short, lowercase, stable — never change it once set
-    name: Lois Laurence              # full name
-    birth_name: Shutz                # maiden / birth surname, shown as "née Shutz"
-    nickname: Lo                     # shown in quotes; also used as the short name on the tree
+  - id: eleanor-whitfield            # short, lowercase, stable — never change it once set
+    name: Eleanor Whitfield          # full name
+    birth_name: Hartley              # maiden / birth surname, shown as "née Hartley"
+    nickname: Nell                   # shown in quotes; also used as the short name on the tree
     born: 1934-05-02                 # 1934 | 1934-05 | 1934-05-02 | "c. 1934"
     born_place: Erie, Pennsylvania
     died: 2019                       # leave out if living
@@ -41,10 +41,10 @@ Each person is one block under `people:`. Only `id` and `name` are required.
       - Cleveland, Ohio              #   just the place…
       - place: Pittsburgh            #   …or with the year they arrived
         from: 1958
-    photo: lois.jpg                  # a file in photos/
-    parents: [henry-shutz, mary-shutz]
+    photo: eleanor.jpg               # a file in photos/
+    parents: [henry-hartley, mary-hartley]
     spouses:
-      - id: ronald-laurence
+      - id: walter-whitfield
         married: 1958                # optional; "divorced:" and "widowed:" also work
     tagline: Could whistle any song after hearing it once   # shown on hover
     bio: |
@@ -56,7 +56,7 @@ Each person is one block under `people:`. Only `id` and `name` are required.
       - Never learned to drive, and never wanted to.
     stories:
       - title: The night the barn burned
-        told_by: Amy Conroy
+        told_by: Ruth Whitfield
         date: 2026-09
         text: |
           The story, as long as it needs to be. Markdown works here too.
