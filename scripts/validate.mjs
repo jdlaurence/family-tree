@@ -26,7 +26,8 @@ try {
     }
   }
   const couples = family.unions.filter(u => u.partners.length === 2).length;
-  console.log(`✓ ${file.replace(root + "/", "")} looks good: ${family.list.length} people, ${couples} couples.`);
+  const mapped = family.places.filter(p => p.people.length || p.note).length;
+  console.log(`✓ ${file.replace(root + "/", "")} looks good: ${family.list.length} people, ${couples} couples, ${mapped} places on the map.`);
   for (const w of warnings) console.log(`  ⚠ ${w.message}`);
   process.exit(0);
 } catch (e) {

@@ -7,18 +7,27 @@ marked.setOptions({ breaks: true, gfm: true });
 export function createPanel(root, family, handlers = {}) {
   const scroll = root.querySelector(".panel-scroll");
   const closeBtn = root.querySelector(".panel-close");
-  let current = null;
+  let current = null;      // id of the person shown, if any
+  let currentPlace = null; // the place shown, if any
 
   closeBtn.addEventListener("click", () => handlers.onClose?.());
   root.addEventListener("click", (e) => {
     const chip = e.target.closest("[data-goto]");
-    if (chip) { e.preventDefault(); handlers.onNavigate?.(chip.dataset.goto); }
+    if (chip) { e.preventDefault(); handlers.onNavigate?.(chip.dataset.goto); return; }
+    const spot = e.target.closest("[data-place]");
+    if (spot) { e.preventDefault(); handlers.onPlace?.(family.place(spot.dataset.place)); return; }
+    // A Markdown link to a person, e.g. [Lois](#lois-laurence), opens them without leaving the current view.
+    const link = e.target.closest('a[href^="#"]');
+    const id = link?.getAttribute("href").slice(1);
+    if (id && family.people.has(id)) { e.preventDefault(); handlers.onNavigate?.(id); }
   });
 
   function show(id) {
     const p = family.people.get(id);
     if (!p) return;
     current = id;
+    currentPlace = null;
+    root.setAttribute("aria-label", "Person details");
     scroll.textContent = "";
     scroll.appendChild(buildHead(p));
     scroll.appendChild(buildKin(p));
@@ -52,10 +61,60 @@ export function createPanel(root, family, handlers = {}) {
     scroll.scrollTop = 0;
   }
 
+  /** Show a place from the map: what is known about it and who was born, lived or died there. */
+  function showPlace(place) {
+    current = null;
+    currentPlace = place;
+    root.setAttribute("aria-label", "Place details");
+    scroll.textContent = "";
+
+    const head = h("header", "panel-head");
+    head.appendChild(h("div", "panel-pin" + (place.region ? " region" : place.people.length ? "" : " storied")));
+    head.appendChild(h("h2", "panel-name", place.name));
+    if (place.area) head.appendChild(h("p", "panel-sub", place.area));
+    if (place.region) head.appendChild(h("p", "panel-tagline", "Only the region is recorded, so the spot on the map is approximate."));
+    scroll.appendChild(head);
+    if (place.note) scroll.appendChild(md(place.note));
+
+    const kin = h("section", "panel-kin");
+    const year = (d) => (d ? formatYear(d) : "");
+    for (const [kind, label] of [["born", "Born"], ["lived", "Lived"], ["died", "Died"]]) {
+      const events = place.events.filter(e => e.kind === kind);
+      if (!events.length) continue;
+      // Oldest first; people without a date keep the order of the family file.
+      events.sort((a, b) => (a.date?.year ?? Infinity) - (b.date?.year ?? Infinity));
+      const r = h("div", "kin-row");
+      r.appendChild(h("span", "kin-label", label));
+      const chips = h("div", "kin-chips");
+      for (const ev of events) {
+        const person = family.people.get(ev.person);
+        const note = year(ev.date) && (kind === "lived" ? `from ${year(ev.date)}` : year(ev.date));
+        chips.appendChild(personChip(person, note));
+      }
+      r.appendChild(chips);
+      kin.appendChild(r);
+    }
+    if (kin.childElementCount) scroll.appendChild(kin);
+
+    root.hidden = false;
+    root.classList.add("open");
+    scroll.scrollTop = 0;
+  }
+
   function hide() {
     current = null;
+    currentPlace = null;
     root.classList.remove("open");
     root.hidden = true;
+  }
+
+  function personChip(other, note) {
+    const chip = h("a", "chip", other.displayName);
+    chip.href = `#${other.id}`;
+    chip.dataset.goto = other.id;
+    chip.title = other.name;
+    if (note) chip.appendChild(h("span", "chip-note", note));
+    return chip;
   }
 
   function buildHead(p) {
@@ -112,15 +171,7 @@ export function createPanel(root, family, handlers = {}) {
       const r = h("div", "kin-row");
       r.appendChild(h("span", "kin-label", label));
       const chips = h("div", "kin-chips");
-      ids.forEach((id, i) => {
-        const other = family.people.get(id);
-        const chip = h("a", "chip", other.displayName);
-        chip.href = `#${id}`;
-        chip.dataset.goto = id;
-        chip.title = other.name;
-        if (extra && extra[i]) chip.appendChild(h("span", "chip-note", extra[i]));
-        chips.appendChild(chip);
-      });
+      ids.forEach((id, i) => chips.appendChild(personChip(family.people.get(id), extra?.[i])));
       r.appendChild(chips);
       kin.appendChild(r);
     };
@@ -134,10 +185,26 @@ export function createPanel(root, family, handlers = {}) {
     row(p.spouses.length === 1 ? "Spouse" : "Spouses", p.spouses.map(s => s.id), spouseNotes);
     row(p.children.length === 1 ? "Child" : "Children", p.children);
     row(p.siblings.length === 1 ? "Sibling" : "Siblings", p.siblings);
+
+    // Where they were, in order. Each place on the map is a link to it.
+    if (family.places.length && p.stops.length) {
+      const r = h("div", "kin-row");
+      r.appendChild(h("span", "kin-label", p.stops.length === 1 ? "Place" : "Places"));
+      const chips = h("div", "kin-chips");
+      for (const s of p.stops) {
+        const chip = h(s.place ? "a" : "span", "chip" + (s.place ? "" : " chip-plain"), s.place ? s.place.name : s.name);
+        if (s.place) { chip.href = "#map"; chip.dataset.place = s.place.key; chip.title = `Show ${s.place.key} on the map`; }
+        const note = s.kind === "lived" ? (s.date ? formatYear(s.date) : "") : s.kind;
+        if (note) chip.appendChild(h("span", "chip-note", note));
+        chips.appendChild(chip);
+      }
+      r.appendChild(chips);
+      kin.appendChild(r);
+    }
     return kin;
   }
 
-  return { show, hide, get current() { return current; } };
+  return { show, showPlace, hide, get current() { return current; }, get place() { return currentPlace; } };
 }
 
 function section(title, body, cls) {

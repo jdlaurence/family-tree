@@ -130,6 +130,22 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .count { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+/* Keep the view switch and the search box clear of the open panel. */
+@media (min-width: 761px) {
+  .app.panel-open .topbar { right: var(--panel-w); }
+  .app.panel-open .legend { right: calc(var(--panel-w) + 16px); }
+}
+
+/* Tree | Map */
+.views {
+  display: flex; flex: none; margin-left: auto; padding: 3px; gap: 2px;
+  border-radius: 999px; border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper-2) 85%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.view { border: 0; border-radius: 999px; padding: 5px 14px; background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 500; }
+.view:hover { color: var(--ink); }
+.view[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
 
 /* Search */
 .search { position: relative; width: min(300px, 50vw); }
@@ -188,6 +204,70 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 .person.selected .ring { stroke: var(--accent); }
 .person.dim { opacity: .28; }
 .person.dim:hover { opacity: .75; }
+
+/* ───────────────────────────── Map drawing ───────────────────────────── */
+.map { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; display: block; }
+.map:active { cursor: grabbing; }
+
+/* The plate. Every line keeps its weight however far the map is zoomed. */
+.map-world path, .map-world rect { vector-effect: non-scaling-stroke; }
+.graticule { fill: none; stroke: var(--rule); stroke-width: .6; opacity: .7; }
+.shore { fill: none; stroke: var(--line); stroke-linejoin: round; }
+.shore-far { stroke-width: 11; opacity: .09; }
+.shore-near { stroke-width: 5; opacity: .13; }
+.land { fill: var(--paper-3); stroke: var(--line); stroke-width: .9; stroke-linejoin: round; }
+.lakes { fill: var(--paper); stroke: var(--line); stroke-width: .7; stroke-linejoin: round; }
+.rivers { fill: none; stroke: var(--line); stroke-width: .7; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
+.map.far .rivers { opacity: .3; }
+.sea-name { font-family: var(--serif); font-style: italic; font-size: 150px; letter-spacing: .42em; fill: var(--ink-3); opacity: .5; pointer-events: none; }
+.plate-frame { fill: none; stroke: var(--line); stroke-width: 1; }
+.plate-frame.outer { stroke-width: 2.5; }
+
+/* Moves */
+.move { fill: none; stroke: var(--accent); stroke-linecap: round; opacity: .5; pointer-events: none; transition: opacity .35s ease; }
+.move.dim { opacity: .1; }
+.move.lit { opacity: .9; }
+.leg { fill: none; stroke: var(--accent-ink); stroke-width: 2.4; pointer-events: none; }
+.leg.drawing { stroke-dasharray: 1; stroke-dashoffset: 1; animation: leg-draw .7s ease both; }
+@keyframes leg-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Places */
+.place { cursor: pointer; outline: none; transition: opacity .35s ease; }
+.place .hit { fill: transparent; }
+.place .dot { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; transition: fill .2s ease; }
+.place .ring { fill: none; stroke: var(--accent); stroke-width: 1; opacity: .7; }
+.place.region .dot { fill: color-mix(in srgb, var(--paper) 70%, transparent); stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 2.6 2.6; }
+.place.storied .dot { fill: var(--ink-3); stroke: var(--paper); stroke-width: 1.2; }
+.place-name {
+  font-family: var(--serif); font-size: 13.5px; font-weight: 500; fill: var(--ink); letter-spacing: .005em;
+  paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round;
+}
+.place.region .place-name, .place.storied .place-name { font-style: italic; font-weight: 400; }
+.place.storied .place-name { fill: var(--ink-2); }
+.place:hover .dot, .place:focus-visible .dot { fill: var(--accent-ink); }
+.place.region:hover .dot, .place.region:focus-visible .dot { fill: var(--accent-soft); }
+.place.storied:hover .dot, .place.storied:focus-visible .dot { fill: var(--ink); }
+.place:focus-visible .hit { stroke: var(--focus); stroke-width: 2; }
+.place.own .dot { fill: var(--accent-ink); }
+.place.region.own .dot { fill: var(--accent-soft); stroke: var(--accent-ink); }
+.place.selected .hit { fill: var(--accent); opacity: .2; }
+.place.selected .dot { stroke-width: 2.2; }
+.place.dim { opacity: .3; }
+.place.dim:hover { opacity: .8; }
+
+/* Key */
+.legend {
+  position: absolute; right: 16px; bottom: 16px; z-index: 9;
+  display: grid; gap: 3px; margin: 0; padding: 9px 14px 9px 10px; list-style: none;
+  font-size: 12px; color: var(--ink-2); pointer-events: none;
+  background: color-mix(in srgb, var(--paper-2) 85%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--rule); border-radius: 12px;
+}
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend svg { width: 20px; height: 12px; flex: none; overflow: visible; }
+.legend .dot { fill: var(--accent); }
+.legend .dot.region { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 2.6 2.6; }
+.legend .move { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; opacity: .7; }
 
 /* Tooltip */
 .tooltip {
@@ -265,6 +345,14 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 }
 .chip:hover { background: var(--accent-soft); border-color: var(--accent); }
 .chip-note { font-size: 11px; color: var(--ink-3); }
+.chip-plain { border-style: dashed; color: var(--ink-2); }
+.chip-plain:hover { background: var(--paper); border-color: var(--rule); }
+
+/* A place in the panel: the same mark as on the map, where a person has their photo. */
+.panel-pin { width: 18px; height: 18px; margin: 22px auto 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--paper-2), 0 0 0 6px var(--accent); }
+.panel-pin.region { background: transparent; border: 1.6px dashed var(--accent); box-shadow: none; }
+.panel-pin.storied { width: 10px; height: 10px; margin-top: 26px; background: var(--ink-3); box-shadow: none; }
+.panel-head + .prose { margin-top: 20px; }
 
 .panel-h { margin: 26px 0 10px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
 .prose { font-size: 15px; line-height: 1.65; color: var(--ink); }
@@ -286,6 +374,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 @media (max-width: 760px) {
   .topbar { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
   .search { width: 100%; order: 3; }
+  .legend { display: none; }
   .search-kbd { display: none; }
   .count { display: none; }
   .site-title { font-size: 19px; }

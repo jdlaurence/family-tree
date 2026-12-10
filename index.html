@@ -45,6 +45,10 @@
         <h1 id="site-title" class="site-title">Family Tree</h1>
         <span id="count" class="count"></span>
       </div>
+      <div id="views" class="views" role="group" aria-label="View" hidden>
+        <button id="view-tree" class="view" aria-pressed="true">Tree</button>
+        <button id="view-map" class="view" aria-pressed="false">Map</button>
+      </div>
       <div class="search" role="combobox" aria-expanded="false" aria-haspopup="listbox">
         <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <input id="search" type="search" placeholder="Find someone…" aria-label="Find a person" autocomplete="off" spellcheck="false">
@@ -57,6 +61,14 @@
       <g id="viewport"></g>
     </svg>
 
+    <svg id="map" class="map" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Map of the family's places" hidden></svg>
+
+    <ul id="legend" class="legend" hidden>
+      <li><svg viewBox="0 0 20 12" aria-hidden="true"><circle class="dot" cx="10" cy="6" r="4"/></svg>Someone was born, lived or died here</li>
+      <li><svg viewBox="0 0 20 12" aria-hidden="true"><circle class="dot region" cx="10" cy="6" r="4.2"/></svg>Only the region is known</li>
+      <li><svg viewBox="0 0 20 12" aria-hidden="true"><path class="move" d="M1 10Q10 -3 19 10"/></svg>Someone moved</li>
+    </ul>
+
     <div id="tooltip" class="tooltip" hidden role="tooltip">
       <div class="tip-name"></div>
       <div class="tip-dates"></div>
@@ -66,14 +78,14 @@
     <div class="toolbar" role="group" aria-label="Zoom">
       <button id="zoom-in" class="tool" title="Zoom in" aria-label="Zoom in">+</button>
       <button id="zoom-out" class="tool" title="Zoom out" aria-label="Zoom out">−</button>
-      <button id="zoom-fit" class="tool" title="Fit the whole tree" aria-label="Fit the whole tree">
+      <button id="zoom-fit" class="tool" title="Show everything" aria-label="Show everything">
         <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
 
     <p id="hint" class="hint" hidden>Drag to look around · scroll or pinch to zoom · click anyone to read about them</p>
 
-    <aside id="panel" class="panel" hidden aria-label="Person details">
+    <aside id="panel" class="panel" hidden aria-label="Details">
       <button class="panel-close" aria-label="Close">
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>

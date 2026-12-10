@@ -12,7 +12,7 @@ export class FamilyDataError extends Error {
 
 const ALLOWED_PERSON_KEYS = new Set([
   "id", "name", "birth_name", "nickname", "short_name", "gender", "born", "died", "deceased",
-  "born_place", "died_place", "photo", "parents", "spouses", "tagline", "bio", "facts", "stories",
+  "born_place", "died_place", "lived", "photo", "parents", "spouses", "tagline", "bio", "facts", "stories",
 ]);
 
 /** Fetch and parse the YAML file. Throws FamilyDataError with readable problems. */
@@ -42,6 +42,7 @@ function normalize(doc) {
   const warnings = [];
   const people = new Map();
   const list = [];
+  const gazetteer = parsePlaces(doc.places, errors);
 
   // Pass 1: people
   doc.people.forEach((raw, index) => {
@@ -100,6 +101,20 @@ function normalize(doc) {
       });
     }
 
+    // Places lived, in order: "Tenafly, New Jersey" or { place: …, from: 1966 }.
+    const lived = [];
+    if (raw.lived != null) {
+      const arr = Array.isArray(raw.lived) ? raw.lived : [raw.lived];
+      arr.forEach((entry, i) => {
+        if (typeof entry === "string" && entry.trim()) lived.push({ place: entry.trim(), from: null });
+        else if (entry && typeof entry === "object" && entry.place) {
+          const from = parseDate(entry.from);
+          if (from?.invalid) errors.push({ id, message: `${label}: can't read the "from" date "${from.raw}" for ${entry.place}.` });
+          lived.push({ place: String(entry.place).trim(), from: from?.invalid ? null : from });
+        } else errors.push({ id, message: `${label}: "lived" entry #${i + 1} needs a place, e.g. "- Tenafly, New Jersey" or "- place: Tenafly, New Jersey".` });
+      });
+    }
+
     const person = {
       id, index,
       name: String(raw.name ?? "").trim(),
@@ -113,13 +128,14 @@ function normalize(doc) {
       bornPlace: raw.born_place ? String(raw.born_place).trim() : "",
       diedPlace: raw.died_place ? String(raw.died_place).trim() : "",
       photo: raw.photo ? String(raw.photo).trim() : "",
+      lived,
       parents, spouses,
       tagline: raw.tagline ? String(raw.tagline).trim() : "",
       bio: raw.bio ? String(raw.bio) : "",
       facts: raw.facts == null ? [] : (Array.isArray(raw.facts) ? raw.facts : [raw.facts]).map(String),
       stories,
       // derived
-      children: [], siblings: [], unions: [],
+      children: [], siblings: [], unions: [], stops: [],
     };
     person.displayName = computeDisplayName(person);
     if (id) { people.set(id, person); list.push(person); }
@@ -201,12 +217,112 @@ function normalize(doc) {
     }
   }
 
+  const { places, moves } = linkPlaces(list, gazetteer, warnings);
+
   return {
     title: doc.title ? String(doc.title) : "",
     people, list,
     unions: [...unions.values()],
+    places, moves,
+    /** Look up a place by any of its names (as written in born_place, died_place or lived). */
+    place: (name) => gazetteer.get(placeKey(name)) ?? null,
     warnings,
   };
+}
+
+// ── Places ─────────────────────────────────────────────────────────────────────
+const placeKey = (name) => String(name ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+const stripParens = (s) => s.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").replace(/\s+,/g, ",").trim();
+
+/**
+ * The top-level "places:" list says where each place name is on the map. An entry is
+ *   Name: [latitude, longitude]
+ *   Name: Another name            (a second name for a place already listed)
+ *   Name: { at: [lat, lon], label, area, region: true, note }
+ * Returns a lookup from every name (lowercased) to its place.
+ */
+function parsePlaces(raw, errors) {
+  const lookup = new Map();
+  if (raw == null) return lookup;
+  if (typeof raw !== "object" || Array.isArray(raw)) {
+    errors.push({ id: null, message: '"places:" must be a list of "Place name: [latitude, longitude]" lines.' });
+    return lookup;
+  }
+  const aliases = [];
+  for (const [name, value] of Object.entries(raw)) {
+    const key = placeKey(name);
+    if (lookup.has(key)) { errors.push({ id: null, message: `places: "${name}" is listed twice.` }); continue; }
+    if (typeof value === "string") { aliases.push([name, value]); continue; }
+    const spec = Array.isArray(value) ? { at: value } : value;
+    const at = spec && typeof spec === "object" ? spec.at : null;
+    const lat = Array.isArray(at) ? Number(at[0]) : NaN;
+    const lon = Array.isArray(at) ? Number(at[1]) : NaN;
+    if (!Array.isArray(at) || at.length !== 2 || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 85 || Math.abs(lon) > 180) {
+      errors.push({ id: null, message: `places: "${name}" needs a latitude and longitude, e.g. "${name}: [40.73, -74.08]" (latitude first).` });
+      continue;
+    }
+    const comma = stripParens(name).indexOf(",");
+    const plain = stripParens(name);
+    lookup.set(key, {
+      key: name,
+      name: spec.label ? String(spec.label).trim() : (comma < 0 ? plain : plain.slice(0, comma).trim()),
+      area: spec.area ? String(spec.area).trim() : (comma < 0 ? "" : plain.slice(comma + 1).trim()),
+      lat, lon,
+      region: Boolean(spec.region),          // "somewhere in this region": drawn as an open ring
+      note: spec.note ? String(spec.note).trim() : "",
+      events: [],                            // [{ person, kind: "born" | "lived" | "died", date }]
+      people: [],                            // ids of everyone with an event here
+    });
+  }
+  for (const [name, target] of aliases) {
+    const place = lookup.get(placeKey(target));
+    if (!place) errors.push({ id: null, message: `places: "${name}" points to "${target}", which isn't in the list.` });
+    else lookup.set(placeKey(name), place);
+  }
+  return lookup;
+}
+
+/** Attach each person's born / lived / died places, and work out who moved between which places. */
+function linkPlaces(list, gazetteer, warnings) {
+  const missing = new Map(); // place name → [ids]
+  for (const p of list) {
+    const stops = [];
+    if (p.bornPlace) stops.push({ kind: "born", name: p.bornPlace, date: p.born });
+    for (const l of p.lived) stops.push({ kind: "lived", name: l.place, date: l.from });
+    if (p.diedPlace) stops.push({ kind: "died", name: p.diedPlace, date: p.died });
+    for (const s of stops) {
+      s.place = gazetteer.get(placeKey(s.name)) ?? null;
+      if (!s.place) {
+        if (!missing.has(s.name)) missing.set(s.name, []);
+        missing.get(s.name).push(p.id);
+        continue;
+      }
+      s.place.events.push({ person: p.id, kind: s.kind, date: s.date });
+      if (!s.place.people.includes(p.id)) s.place.people.push(p.id);
+    }
+    p.stops = stops;
+  }
+  if (gazetteer.size) {
+    for (const [name, ids] of missing) {
+      warnings.push({ id: ids[0], message: `"${name}" (${ids.join(", ")}) isn't in the "places:" list, so it won't appear on the map.` });
+    }
+  }
+
+  // A move is a step between two different mapped places in someone's life. Moves in either
+  // direction between the same two places share one line on the map.
+  const moves = new Map();
+  for (const p of list) {
+    const mapped = p.stops.filter(s => s.place);
+    for (let i = 1; i < mapped.length; i++) {
+      const a = mapped[i - 1].place, b = mapped[i].place;
+      if (a === b) continue;
+      const [first, second] = a.key < b.key ? [a, b] : [b, a];
+      const key = `${first.key}→${second.key}`;
+      if (!moves.has(key)) moves.set(key, { a: first, b: second, people: [] });
+      if (!moves.get(key).people.includes(p.id)) moves.get(key).people.push(p.id);
+    }
+  }
+  return { places: [...new Set(gazetteer.values())], moves: [...moves.values()] };
 }
 
 /** Short name printed on the tree: nickname or first name, plus last word of the full name. */

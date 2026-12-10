@@ -16,6 +16,8 @@
 #    born/died   1965  |  1965-03  |  1965-03-12  |  c. 1932  (leave off if unknown)
 #    deceased    true  — if they have died but you don't know the date
 #    born_place / died_place
+#    lived       places they lived, in order; each needs a line in "places:" at
+#                the bottom of this file to appear on the map
 #    photo       filename in the photos/ folder (square-ish JPEG, ~400px works well)
 #    parents     list of ids (one or two)
 #    spouses     list of { id, married, divorced, widowed }
@@ -35,6 +37,23 @@
 #    Names and dates follow those papers. "# CHECK" marks places where the
 #    papers disagree with each other or are hard to read; the README in that
 #    private folder lists them all.
+#
+#    The Chasen side (Chasen, Mopsik, Winakor) was researched in December 2026
+#    from public records rather than family papers, and has not yet been
+#    checked with the family:
+#      • New York City Municipal Archives, Historical Vital Records
+#        (a860-historicalvitalrecords.nyc.gov), where the certificates can be
+#        looked up by number:
+#          marriage, Brooklyn (Kings) 1931, no. 4410 — Charles Mopsik and Matilda Winakor
+#          death, Bronx 1947, no. 8660 — Abraham Chasin
+#          death, Manhattan 1942, no. 12500 — Israel Mopsick
+#          death, Manhattan 1941, no. 15148 — Edna Mopsick
+#          death, Brooklyn (Kings) 1940, no. 10021 — Moses Winakor
+#      • the 1950 census (the Chasin household in the Bronx, district 3-632;
+#        the Mopsik household in Brooklyn, district 24-126)
+#      • Social Security records (birth and death dates; Fred's parents' names)
+#      • the New York City marriage license index (Fred and Arlene, 1964)
+#      • Find a Grave listings for Mount Golda, Montefiore and Beth David cemeteries
 #
 #    The tree shows the direct line only: the ancestors of Anna and J.D. back
 #    to their great-great-great-grandparents, plus the aunts, uncles and
@@ -109,6 +128,8 @@ people:
     born: 1865-01-24
     died: 1929-03-02
     parents: [carsten-haase, henrietta-hoyer]
+    lived:
+      - Spring Valley (now Paramus), New Jersey
     tagline: Ran a vegetable truck farm in Spring Valley, New Jersey
     bio: |
       He and his wife Anna ran a vegetable truck farm in Spring Valley, New Jersey, now part of Paramus, where their eight children grew up. Their daughter Annabelle remembered them as "a little strict". The large farmhouse on Spring Valley Road was still standing in 1983, in use as a church parish hall.
@@ -119,6 +140,8 @@ people:
     name: Anna Elizabeth Barre
     born: 1863-04-04
     died: 1932-10-04
+    lived:
+      - Spring Valley (now Paramus), New Jersey
 
   - id: annabelle-haase
     name: Annabelle Laurence
@@ -126,6 +149,13 @@ people:
     born: 1904-10-06                 # typed 1903 in the Haase outline, corrected by hand to 1904
     born_place: Spring Valley (now Paramus), New Jersey
     deceased: true
+    lived:
+      - place: River Edge, New Jersey
+        from: 1927
+      - place: Cresskill, New Jersey
+        from: 1933
+      - place: Lake Park, Florida
+        from: c. 1975
     parents: [william-henry-haase, anna-barre]
     tagline: Youngest of eight, raised on a truck farm in Spring Valley
     bio: |
@@ -209,6 +239,10 @@ people:
     nickname: Rodolphe
     short_name: Adolphe Laurence
     deceased: true
+    lived:
+      - Montreal, Canada
+      - place: River Edge, New Jersey
+        from: 1920
     parents: [jean-baptiste-laurence, virginie-aubertin]
     tagline: Dry-goods salesman who travelled Quebec's lumber camps by sleigh
     bio: |
@@ -224,6 +258,10 @@ people:
   - id: marie-azelie-plouin
     name: Marie-Azélie Plouin        # CHECK: Plouin in the 1983 chart; Blouin is the usual Quebec spelling
     deceased: true
+    lived:
+      - Montreal, Canada
+      - place: River Edge, New Jersey
+        from: 1920
     parents: [paul-plouin, caroline-mercier]
     bio: |
       Her youngest son, Rodolphe, remembered her as somewhat "sickly".
@@ -237,6 +275,13 @@ people:
     born: 1902-02-19
     born_place: Montreal, Canada
     deceased: true
+    lived:
+      - place: River Edge, New Jersey
+        from: 1920
+      - place: Cresskill, New Jersey
+        from: 1933
+      - place: Lake Park, Florida
+        from: c. 1975
     parents: [adolphe-laurence, marie-azelie-plouin]
     tagline: Montreal-born founder of the R.G. Laurence Company
     bio: |
@@ -300,6 +345,7 @@ people:
 
   - id: matilda-velden
     name: Matilda Velden
+    born_place: Bronx, New York
     deceased: true
     bio: |
       Born in the Bronx; her father died before his last child was born. She was a housewife, and she and Louis raised five children. Her grandchildren visited her house in the Bronx once a month and on holidays, when there were usually many relatives there.
@@ -311,6 +357,9 @@ people:
     born: 1912-03-27
     born_place: Bronx, New York
     deceased: true
+    lived:
+      - place: Jersey City, New Jersey
+        from: 1938
     parents: [louis-henry-schutz, matilda-velden]
     tagline: Bronx-born electrician who never charged a friend for a favor
     bio: |
@@ -350,6 +399,7 @@ people:
 
   - id: andrew-grabau
     name: Andrew Grabau
+    born_place: East Prussia
     died: 1959
     died_place: Jersey City, New Jersey
     tagline: Came from East Prussia in search of "wider opportunity"
@@ -373,8 +423,11 @@ people:
 
   - id: bertha-schiller
     name: Bertha Schiller
+    born_place: East Prussia
     died: 1916
     died_place: East Prussia
+    lived:
+      - Jersey City, New Jersey
     bio: |
       Born in East Prussia. Andrew Grabau sent for her after he had settled in America; according to her daughter she was not ready to be married, but was obligated to come when the money was sent.
 
@@ -388,6 +441,11 @@ people:
     born: 1911-03-21
     born_place: Jersey City, New Jersey
     deceased: true
+    lived:
+      - place: East Prussia
+        from: c. 1913
+      - place: Jersey City, New Jersey
+        from: c. 1925
     parents: [andrew-grabau, bertha-schiller]
     tagline: Born in Jersey City, raised on a farm in East Prussia
     bio: |
@@ -416,12 +474,22 @@ people:
     name: Ronald Bruce Laurence
     born: 1938-04-13
     born_place: Englewood, New Jersey
+    lived:
+      - Cresskill, New Jersey
+      - place: Dumont, New Jersey
+        from: 1963
+      - place: Tenafly, New Jersey
+        from: 1966
+      - place: Portsmouth, New Hampshire
+        from: c. 1990
     parents: [rodolphe-laurence, annabelle-haase]
     tagline: Engineer, sailor and second president of the R.G. Laurence Company
     bio: |
       Born at Englewood Hospital and raised in Cresskill, New Jersey, the second of two sons. He grew up in and around his father's valve company, going there after school and working there in the summers.
 
       At Tenafly High School he played in the band and for musicals. He studied engineering at Stevens Institute of Technology in Hoboken, where he was on the squash and tennis teams, and graduated in 1959 as a member of Tau Beta Pi. After six months in the Army at Fort Dix he went to work full time for his father, became vice president at twenty-one, and was later licensed as a Professional Engineer. He became president of the R.G. Laurence Company when his father retired in 1975.
+
+      About 1990 he and Lois moved to Portsmouth, New Hampshire, where they still live.
     facts:
       - He saw the birth of Rock 'n Roll in his last two years of high school and "thought it was kind of nutty."
       - He joined the Lavallette Yacht Club in 1958 and bought his first boat, a Comet, the following winter.
@@ -459,12 +527,21 @@ people:
     birth_name: Schutz
     born: 1941-10-18
     born_place: Jersey City, New Jersey
+    lived:
+      - place: Dumont, New Jersey
+        from: 1963
+      - place: Tenafly, New Jersey
+        from: 1966
+      - place: Portsmouth, New Hampshire
+        from: c. 1990
     parents: [louis-joseph-schutz, greta-grabau]
     tagline: Jersey City girl, Girl Scout leader and social worker
     bio: |
       The elder of two children, she grew up in her grandfather's building on Virginia Avenue in Jersey City, playing stick ball in the street and jumping rope in the backyard. She was very active at Snyder High School, and the highlight of those years for her was Luther League, through which she made friends from all over the state. She spent summers at camp as a lifeguard and waterfront director.
 
       She worked her way through Wagner College on Staten Island and was president of her sorority, Alpha Omicron Pi, in her junior year. She then worked for a few years as a child welfare social worker for the Division of Youth and Family Services, and after Robin was born she substituted in the Tenafly schools.
+
+      About 1990 she and Ron moved to Portsmouth, New Hampshire, where they still live.
     facts:
       - She was proud to receive the "Citizenship Award" when she graduated from eighth grade.
       - She was listed in "Who's Who in American Colleges and Universities" when she graduated.
@@ -483,6 +560,13 @@ people:
     name: Robin Lyn Laurence
     born: 1965-04-04
     born_place: Englewood, New Jersey
+    lived:
+      - place: Tenafly, New Jersey
+        from: 1966
+      - place: San Francisco, California
+        from: c. 1992
+      - place: Seattle, Washington
+        from: c. 1995
     photo: robin_laurence.png
     parents: [ronald-laurence, lois-laurence]
     tagline: Named for the first robin of spring
@@ -540,31 +624,228 @@ people:
     facts:
       - She was born on Christmas Eve. Her family brought Christmas dinner to the hospital, where all of the babies had little Santa hats on.
 
-  # ── Chasen side ────────────────────────────────────────────────────────────
+  # ── The Chasen, Mopsik and Winakor families ────────────────────────────────
+  #    Researched in December 2026 from public records (see "Where this came
+  #    from" at the top of the file). None of it has been checked with the
+  #    family yet, so every person here is worth a second look. "# CHECK" marks
+  #    the weaker points.
+  #
+  #    Spelling: the older records write the family name Chasin (Abraham's
+  #    death certificate, the 1950 census); Fred's Social Security record and
+  #    his gravestone listing have Chasen. Mopsik also appears as Mopsick and,
+  #    once, Mofsik.
 
-  - id: ethel-chasen
-    name: Ethel Chasen
-    born:                      # TODO
+  # ── Chasen ─────────────────────────────────────────────────────────────────
+
+  - id: hillel-chasin
+    name: Hillel Chasin
+    born_place: Russia
+    deceased: true
+    bio: |
+      Known only from his son Abraham's death certificate (Bronx, 1947), which gives the father's name as Hillel and his birthplace as Russia. Nothing has been found yet to say whether he ever came to America.
     spouses:
+      - id: anna-chasin
+
+  - id: anna-chasin
+    name: Anna Chasin
+    born_place: Russia
+    deceased: true
+    bio: |
+      Abraham Chasin's mother. His 1947 death certificate gives only her first name, Anna, and her birthplace, Russia; her birth surname is not recorded there.
 
   - id: abraham-chasen
     name: Abraham Chasen
-    born:                      # TODO
+    born: c. 1894                    # CHECK: from his age at death, 53
+    born_place: Russia
+    died: 1947-09-02
+    died_place: Bronx, New York
+    parents: [hillel-chasin, anna-chasin]
+    tagline: Shipping clerk in the men's clothing trade, in New York from boyhood
+    bio: |
+      Born in Russia, the son of Hillel and Anna. His death certificate says he had lived in New York City for forty years, which would bring him over about 1907, at around thirteen. He became a United States citizen and worked as a shipping clerk in the men's clothing business.
+
+      He and Ethel had three children: Ann (born 1922), Fred (1926) and Rhoda (about 1934). He died at home at 1215 Wheeler Avenue in the Bronx on September 2, 1947, at 53, of heart failure, and was buried the next day in Montefiore Cemetery in Queens. A brother of his signed the certificate; the signature looks like "Nat Chasin".
+
+      The records of his lifetime spell the name Chasin.
+    facts:
+      - His grave is in Montefiore Cemetery, Springfield Gardens, Queens, in the plot of the Liberal Fellows Benevolent Society (block 16, gate 509/S, row 5R, grave 1).
     spouses:
-      - id: ethel-chasen
-        married:               # TODO
+      - id: ethel-chasen             # no marriage record found yet; their first child was born in February 1922
+
+  - id: ethel-chasen
+    name: Ethel Chasen
+    birth_name: Anchelowitz          # CHECK: so spelled on Fred's Social Security record; family trees online have Anshelowitz
+    born: c. 1899                    # CHECK: 50 in the 1950 census; online family trees say 1898
+    born_place: Austria
+    deceased: true
+    lived:
+      - Bronx, New York
+    tagline: Austrian-born sewing machine operator who raised three children in the Bronx
+    bio: |
+      Born in Austria about 1899; for a Jewish family at that date "Austria" very likely means Galicia, the Austrian part of Poland, though no record found so far names the town. Her birth name is given as Anchelowitz on her son's Social Security record.
+
+      She was widowed in 1947. The 1950 census finds her at 50, a naturalized citizen and head of her household in the Bronx, working as a sewing machine operator, with her son Fred, 23, and her daughter Rhoda, 16, at home. Her elder daughter Ann (later Ann Jaffe, 1922–2007) had already left home.
+
+      Her death date and her parents' names have not been found yet.
+
+  - id: fred-chasen
+    name: Frederick Chasen
+    nickname: Fred
+    born: 1926-08-01
+    born_place: Bronx, New York
+    died: 1980-07-14
+    parents: [abraham-chasen, ethel-chasen]
+    tagline: Bronx-born insurance salesman
+    bio: |
+      Born in the Bronx on August 1, 1926, the second of Abraham and Ethel's three children, between his sisters Ann and Rhoda. He was 21 when his father died. In April 1950 he was 23 and single, living with his mother and younger sister in the Bronx and working as a salesman for an insurance company.
+
+      He married Arlene Mopsik in Manhattan in 1964, and they had two children, Jeff and Maddie. Arlene died in December 1971. Fred died on July 14, 1980, at 53, and is buried in Mount Golda Cemetery in South Huntington, Long Island, as she is.
+    spouses:
+      - id: arlene-chasen
+        married: 1964                # New York County (Manhattan) marriage license 20803, where her name is indexed as "Mopski"
+
+  - id: arlene-chasen
+    name: Arlene Chasen
+    birth_name: Mopsik
+    born: 1933-07-28
+    born_place: New York
+    died: 1971-12-07
+    lived:
+      - Brooklyn, New York
+    parents: [charles-mopsik, matilda-mopsik]
+    bio: |
+      Born on July 28, 1933, the elder child of Charles and Matilda Mopsik, and raised in Brooklyn; the 1950 census lists her there with her parents and her brother Stanley.
+
+      She married Fred Chasen in Manhattan in 1964. She died on December 7, 1971, at 38, when her children were small, and is buried in Mount Golda Cemetery in South Huntington, Long Island.
+
+  # ── Mopsik ─────────────────────────────────────────────────────────────────
+
+  - id: frank-mopsick
+    name: Frank Mopsick
+    born_place: Russia
+    deceased: true
+    bio: |
+      Named as the father of Israel Mopsik on Israel's 1942 death certificate, where Israel's son Charles gave the information. "Frank" is the American form Charles used; his grandfather's name at home would have been a Yiddish or Russian one.
+    spouses:
+      - id: hannah-lipshitz
+
+  - id: hannah-lipshitz
+    name: Hannah Lipshitz
+    born_place: Russia
+    deceased: true
+    bio: |
+      Named as the mother of Israel Mopsik, with Lipshitz as her maiden name, on his 1942 death certificate.
+
+  - id: israel-mopsik
+    name: Israel Mopsik
+    born: c. 1873                    # CHECK: 1873 on his death certificate; the Find a Grave listing has 1862
+    born_place: Russia
+    died: 1942-06-14
+    died_place: Manhattan, New York
+    lived:
+      - Bronx, New York
+    parents: [frank-mopsick, hannah-lipshitz]
+    tagline: Came from Russia ahead of his family and went into Bronx real estate
+    bio: |
+      Born in Russia, the son of Frank Mopsick and Hannah Lipshitz. The family seems to have come from Bobruisk (now Babruysk, Belarus), where his son Charles was born and where the Mopsik name is common in the Jewish cemetery.
+
+      His death certificate says he had been in the United States since 1902. That year may be a little early, since Charles was born in Russia in 1904, but he does appear to have come first: his wife's certificate has her arriving about 1911. He worked as a real estate operator and retired in 1938.
+
+      He and Edna lived at 1331 Intervale Avenue in the Bronx. He died on June 14, 1942, at 69, eleven months after her, and was buried beside her in Beth David Cemetery in Elmont, Long Island. His certificate spells the name Mopsick.
+    spouses:
+      - id: edna-mopsik
+
+  - id: edna-mopsik
+    name: Hoda Mopsik
+    nickname: Edna
+    short_name: Edna Mopsik
+    born: c. 1873                    # CHECK: 68 on her death certificate, 66 in the city index, 1863 on Find a Grave
+    born_place: Russia
+    died: 1941-07-18
+    died_place: Manhattan, New York
+    lived:
+      - Bronx, New York
+    bio: |
+      Charles Mopsik's mother. She was Hoda (or Huda) in Yiddish and Edna in English; on Charles's 1931 marriage certificate her name is written "Ethel Hoda". Her death certificate gives her parents only as Israel and Anna, both born in Russia, so her birth surname is not known.
+
+      She came to the United States about 1911, kept house at 1331 Intervale Avenue in the Bronx, and died on July 18, 1941. She is buried in Beth David Cemetery in Elmont, Long Island.
 
   - id: charles-mopsik
     name: Charles Mopsik
     nickname: Charlie
-    born:                      # TODO
+    born: 1904-07-19
+    born_place: Bobruisk, Russia (now Babruysk, Belarus)   # CHECK: the handwriting on his marriage certificate looks like "Babinsk"
+    died: 1976-09
+    lived:
+      - Bronx, New York
+      - Brooklyn, New York
+    parents: [israel-mopsik, edna-mopsik]
+    tagline: Russian-born cutter in Brooklyn's men's clothing trade
+    bio: |
+      Born on July 19, 1904 in Russia, the son of Israel and Hoda (Edna) Mopsik, and brought to New York as a boy, about 1911. His marriage certificate gives his birthplace in a hand that reads something like "Babinsk"; Bobruisk, in what is now Belarus, is the likely place.
+
+      In April 1931 he was 26, living at 1273 Stebbins Avenue in the Bronx and working as a cutter, when he married Matilda Winakor at the Municipal Building in Brooklyn. They settled in Brooklyn (by 1942 they were at 1569 Ocean Avenue) and raised two children, Arlene and Stanley. In 1950 he was still a cutter, for a wholesale men's clothing company.
+
+      He died in September 1976, at 72; his last address was in the same part of Brooklyn.
+    spouses:
+      - id: matilda-mopsik
+        married: 1931-04-13
 
   - id: matilda-mopsik
     name: Matilda Mopsik
-    born:                      # TODO
+    birth_name: Winakor
+    born: c. 1905                    # CHECK: 25 at her marriage in April 1931
+    born_place: Brooklyn, New York
+    deceased: true
+    parents: [moses-winakor, mollie-bass]
+    tagline: A Brooklyn musician's daughter
+    bio: |
+      Born in Brooklyn about 1905, a daughter of Moses Winakor and Mollie Bass. She was 25 and living at 462 Bushwick Avenue when she married Charles Mopsik on April 13, 1931; it was a first marriage for both. Online family trees also call her Tillie.
+
+      She and Charles raised Arlene and Stanley in Brooklyn. Her death date has not been found yet.
+
+  # ── Winakor ────────────────────────────────────────────────────────────────
+
+  - id: louis-winakor
+    name: Louis Winakor
+    born_place: Russia
+    deceased: true
+    bio: |
+      Named as the father of Moses Winakor on Moses's 1940 death certificate, born in Russia.
     spouses:
-      - id: charles-mopsik
-        married:               # TODO
+      - id: anna-winakor
+
+  - id: anna-winakor
+    name: Anna Winakor
+    born_place: Russia
+    deceased: true
+    bio: |
+      Moses Winakor's mother. His 1940 death certificate gives only her first name, Anna, and her birthplace, Russia.
+
+  - id: moses-winakor
+    name: Moses Winakor
+    born: c. 1871                    # CHECK: from his age at death, 69
+    born_place: Russia
+    died: 1940-05-06
+    died_place: Brooklyn, New York
+    parents: [louis-winakor, anna-winakor]
+    tagline: A musician from Russia, forty years in Brooklyn
+    bio: |
+      Born in Russia, the son of Louis and Anna Winakor. He came to New York about 1900 and lived there for forty years, working as a musician.
+
+      He and Mollie had several daughters, among them Eva, Matilda and Betty (born in Brooklyn in 1910). He was living at 570 Bushwick Avenue in Brooklyn when he died at Kings County Hospital on May 6, 1940, at 69. His daughter Eva gave the information for the certificate, and he was buried the next day in Montefiore Cemetery in Queens.
+    facts:
+      - His death certificate gives his occupation in one word, "Musician". What he played is not recorded.
+    spouses:
+      - id: mollie-bass
+
+  - id: mollie-bass
+    name: Mollie Bass
+    deceased: true
+    bio: |
+      Wife of Moses Winakor and mother of Matilda; her maiden name, Bass, is given on Matilda's 1931 marriage certificate and on her daughter Betty's Social Security record. She outlived her husband, who died in 1940. Her own dates have not been found yet.
+
+  # ── Jeff and Maddie's generation, and their uncle and aunt ─────────────────
 
   - id: stan-mopsik
     name: Stanley Ira Mopsik
@@ -578,38 +859,31 @@ people:
   - id: wendy-mopsik
     name: Wendy Sykes Mopsik
     born:                      # TODO
-    spouses:
-      - id: stan-mopsik
-        married:               # TODO
-
-  - id: fred-chasen
-    name: Frederick Chasen
-    nickname: Fred
-    born:                      # TODO
-    spouses:
-      - id: arlene-chasen
-        married: 1964               # TODO
-    parents: [ethel-chasen, abraham-chasen]
-
-  - id: arlene-chasen
-    name: Arlene Chasen
-    born:                      # TODO
-    birth_name: Mopsik
-    parents: [charles-mopsik, matilda-mopsik]
 
   - id: jeff-chasen
     name: Jeffrey Martin Chasen
     nickname: Jeff
     born: 1966-09-03
+    born_place: Brooklyn, New York
+    lived:
+      - place: San Francisco, California
+        from: c. 1992
+      - place: Seattle, Washington
+        from: c. 1995
     photo: jeff_chasen.png
     parents: [fred-chasen, arlene-chasen]
+    bio: |
+      Born and raised in Brooklyn.
 
   - id: maddie-chasen
     name: Madeleine Ann Chasen
     nickname: Maddie
     born:                      # TODO
+    born_place: Brooklyn, New York
     photo: maddie_chasen.png
     parents: [fred-chasen, arlene-chasen]
+    bio: |
+      Born and raised in Brooklyn.
 
   - id: dave-buckley
     name: David Paul Buckley
@@ -618,22 +892,129 @@ people:
     photo: dave_buckley.png
     spouses:
       - id: maddie-chasen
-        married:               # TODO
+        married: 1997-06-28          # CHECK: from the public Maryland marriage index (Garrett County)
 
   # ── Laurence-Chasen ────────────────────────────────────────────────────────
 
   - id: anna-laurence-chasen
     name: Anna Sequoia Laurence-Chasen
     born: 1995-01-29
+    born_place: Seattle, Washington
     parents: [robin-laurence, jeff-chasen]
 
   - id: jd-laurence-chasen
     name: Jeffrey David Laurence-Chasen
     nickname: J.D.
     born: 1995-01-29
+    born_place: Seattle, Washington
     parents: [robin-laurence, jeff-chasen]
     tagline: Keeper of this family history
     bio: |
       J.D. started this archive in 2026 while interviewing relatives about the
       family's history. *(Replace this with a real bio — anything written here in
       Markdown shows up in the side panel.)*
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  PLACES ON THE MAP
+#
+#  The map shows every place named in someone's born_place, died_place or
+#  lived, as long as the same name has a line here saying where it is:
+#
+#    Place name: [latitude, longitude]
+#
+#  To get the two numbers, right-click the spot in Google Maps and click the
+#  coordinates at the top of the menu to copy them (latitude comes first).
+#  The name must be spelled exactly as it is written on the person.
+#
+#  Other forms:
+#    Place name: Another place name       a second name for a place already listed
+#    Place name:
+#      at: [latitude, longitude]
+#      label: Short name                  printed on the map (default: the name up to the first comma)
+#      region: true                       only the country or region is known, not the town;
+#                                         drawn as an open ring, placed wherever seems fairest
+#      note: A sentence or two            shown when the place is opened. A place with a note
+#                                         appears on the map even if nobody in the tree is linked to it.
+# ─────────────────────────────────────────────────────────────────────────────
+
+places:
+
+  # New Jersey
+  North Bergen, New Jersey: [40.806, -74.008]
+  Haase Point, North Bergen, New Jersey: North Bergen, New Jersey
+  Spring Valley (now Paramus), New Jersey: [40.957, -74.062]
+  River Edge, New Jersey: [40.929, -74.040]
+  Cresskill, New Jersey: [40.941, -73.959]
+  Tenafly, New Jersey: [40.925, -73.963]
+  Dumont, New Jersey: [40.941, -73.997]
+  Englewood, New Jersey: [40.893, -73.973]
+  Jersey City, New Jersey: [40.716, -74.079]
+
+  # New York
+  Bronx, New York: [40.837, -73.886]
+  Manhattan, New York: [40.783, -73.966]
+  Brooklyn, New York: [40.665, -73.945]
+  New York:                              # the city, borough not recorded
+    at: [40.713, -74.006]
+    region: true
+
+  # New Hampshire
+  Portsmouth, New Hampshire: [43.072, -70.763]
+
+  # Florida
+  Lake Park, Florida: [26.800, -80.066]
+
+  # The West Coast
+  San Francisco, California: [37.775, -122.419]
+  Seattle, Washington: [47.606, -122.332]
+
+  # Quebec
+  Montreal, Canada:
+    at: [45.508, -73.566]
+    area: Quebec
+
+  # The Laurence line before the tree begins, from the Tableau Généalogique
+  # (see Jean-Baptiste Laurence's page). Nobody in the tree is linked to these.
+  Boucherville, Quebec:
+    at: [45.591, -73.436]
+    note: Noël Lorance married Isabelle Bertault here on November 6, 1673, the first marriage of the Laurence line in Quebec. See [Jean-Baptiste Laurence](#jean-baptiste-laurence).
+  Saint-Sulpice, Quebec:
+    at: [45.830, -73.350]
+    note: Nicolas Lorance married Marie-Madeleine Migneron here on January 24, 1708. See [Jean-Baptiste Laurence](#jean-baptiste-laurence).
+  Lanoraie, Quebec:
+    at: [45.964, -73.217]
+    note: Jean-Baptiste Lorance married Marie-Josephte Bourdon here on November 13, 1747. The tableau spells it "Lanorie". See [Jean-Baptiste Laurence](#jean-baptiste-laurence).
+  Lavaltrie, Quebec:
+    at: [45.883, -73.281]
+    note: Marc Lorance-Laurence married Cecile Riel dite L'Irlande here on November 19, 1781. See [Jean-Baptiste Laurence](#jean-baptiste-laurence).
+  Saint-Hyacinthe, Quebec:
+    at: [45.627, -72.957]
+    note: Jérémie Laurence married Marie-Lucie Richard here on July 12, 1819. See [Jean-Baptiste Laurence](#jean-baptiste-laurence).
+  Saint-Barnabé-Sud, Quebec:
+    at: [45.728, -72.921]
+    note: Probably where [Jean-Baptiste Laurence](#jean-baptiste-laurence) married Virginie Aubertin in the 1840s. The tableau spells it "St-Barnadas-du-Sud".
+  Parc-d'Anxtot, Normandy:
+    at: [49.572, 0.392]
+    note: Noël Lorance and Marie Biat, the earliest Laurence ancestors in the family papers, were "of Parc D'Anxtot, Normandy, France". Their son Noël married in Quebec in 1673. See [Jean-Baptiste Laurence](#jean-baptiste-laurence).
+
+  # Europe
+  Cuxhaven (Homburg), Germany: [53.861, 8.694]
+  Bobruisk, Russia (now Babruysk, Belarus): [53.145, 29.225]
+  Germany:
+    at: [51.2, 10.4]
+    region: true
+  East Prussia:
+    at: [54.3, 21.2]
+    region: true
+  Russia:                                # the Russian Empire of about 1900; for these families most
+    at: [51.5, 32.5]                     # likely its western provinces, but no record names a town
+    region: true
+  Austria:                               # placed in Galicia, then the Austrian part of Poland
+    at: [49.9, 22.6]                     # (see Ethel Chasen's page)
+    region: true
+
+  # Louis Henry Schutz was born on the crossing; the spot is only a gesture.
+  at sea, on the ship from Germany to the United States:
+    at: [46.5, -38.0]
+    label: At sea
+    region: true

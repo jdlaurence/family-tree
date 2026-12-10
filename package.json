@@ -6,6 +6,7 @@
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "hash": "node scripts/hash-password.mjs",
+    "atlas": "node scripts/build-atlas.mjs",
     "serve": "python3 -m http.server 8080"
   }
 }
