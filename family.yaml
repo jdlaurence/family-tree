@@ -46,13 +46,18 @@
 #        looked up by number:
 #          marriage, Brooklyn (Kings) 1931, no. 4410 — Charles Mopsik and Matilda Winakor
 #          death, Bronx 1947, no. 8660 — Abraham Chasin
+#          death, Manhattan 1938, no. 20605 — Aaron Anchelowitz
+#          death, Manhattan 1925, no. 22514 — Freda Anshelowitz (indexed as "Anishbloitz")
 #          death, Manhattan 1942, no. 12500 — Israel Mopsick
 #          death, Manhattan 1941, no. 15148 — Edna Mopsick
 #          death, Brooklyn (Kings) 1940, no. 10021 — Moses Winakor
 #      • the 1950 census (the Chasin household in the Bronx, district 3-632;
 #        the Mopsik household in Brooklyn, district 24-126)
-#      • Social Security records (birth and death dates; Fred's parents' names)
-#      • the New York City marriage license index (Fred and Arlene, 1964)
+#      • Social Security records (birth and death dates; Fred's parents' names;
+#        Ethel's own record, under her last married name, Brandes, which names
+#        her parents)
+#      • the New York City marriage license index (Fred and Arlene, 1964; Ethel's
+#        later marriages, 1959 and 1970)
 #      • Find a Grave listings for Mount Golda, Montefiore and Beth David cemeteries
 #
 #    The tree shows the direct line only: the ancestors of Anna and J.D. back
@@ -224,8 +229,8 @@ people:
     name: Virginie Aubertin
     deceased: true
 
-  - id: paul-plouin
-    name: Paul Plouin
+  - id: paul-blouin
+    name: Paul Blouin
     deceased: true
     spouses:
       - id: caroline-mercier
@@ -252,21 +257,21 @@ people:
 
       They were married in the cathedral in Montreal on May 17. The 1983 family chart gives the year as 1888; on the family's faint copy of the *Tableau Généalogique* it could also be read as 1883.
     spouses:
-      - id: marie-azelie-plouin
+      - id: marie-azelie-blouin
         married: 1888-05-17          # CHECK: the tableau may read 1883
 
-  - id: marie-azelie-plouin
-    name: Marie-Azélie Plouin        # CHECK: Plouin in the 1983 chart; Blouin is the usual Quebec spelling
+  - id: marie-azelie-blouin
+    name: Marie-Azélie Blouin        # Blouin on her son Rodolphe's 1902 baptism record; the 1983 chart wrote Plouin
     deceased: true
     lived:
       - Montreal, Canada
       - place: River Edge, New Jersey
         from: 1920
-    parents: [paul-plouin, caroline-mercier]
+    parents: [paul-blouin, caroline-mercier]
     bio: |
       Her youngest son, Rodolphe, remembered her as somewhat "sickly".
 
-      Her surname is written Plouin in the 1983 family chart. The first letter did not print on the family's copy of the *Tableau Généalogique*, and Blouin is the more usual Quebec spelling.
+      Her surname was Blouin: the priest wrote "Azélie Blouin" in the register when her son Rodolphe was baptized in 1902. The 1983 family chart has it as Plouin, and the first letter did not print on the family's copy of the *Tableau Généalogique*.
 
   - id: rodolphe-laurence
     name: Joseph Rodolphe Gabriel Laurence
@@ -282,7 +287,7 @@ people:
         from: 1933
       - place: Lake Park, Florida
         from: c. 1975
-    parents: [adolphe-laurence, marie-azelie-plouin]
+    parents: [adolphe-laurence, marie-azelie-blouin]
     tagline: Montreal-born founder of the R.G. Laurence Company
     bio: |
       Born in Montreal, the youngest of six children. He came to New Jersey with his family in May 1920, worked for Crum and Foster, Warner Sugar, Western Electric and the Automatic Switch Company, and studied at night at City College of New York and then at Cooper Union, where he worked towards an electrical engineering degree until 1928.
@@ -633,7 +638,8 @@ people:
   #    Spelling: the older records write the family name Chasin (Abraham's
   #    death certificate, the 1950 census); Fred's Social Security record and
   #    his gravestone listing have Chasen. Mopsik also appears as Mopsick and,
-  #    once, Mofsik.
+  #    once, Mofsik. Ethel's birth name is Anchelowitz on her father's death
+  #    certificate and her children's records, Anshelowitz on her own.
 
   # ── Chasen ─────────────────────────────────────────────────────────────────
 
@@ -655,16 +661,16 @@ people:
 
   - id: abraham-chasen
     name: Abraham Chasen
-    born: c. 1894                    # CHECK: from his age at death, 53
+    born: 1895-02-15                 # from his Social Security record; his death certificate gives his age as 53, a year too many for this date
     born_place: Russia
     died: 1947-09-02
     died_place: Bronx, New York
     parents: [hillel-chasin, anna-chasin]
     tagline: Shipping clerk in the men's clothing trade, in New York from boyhood
     bio: |
-      Born in Russia, the son of Hillel and Anna. His death certificate says he had lived in New York City for forty years, which would bring him over about 1907, at around thirteen. He became a United States citizen and worked as a shipping clerk in the men's clothing business.
+      Born in Russia on February 15, 1895, the son of Hillel and Anna. His death certificate says he had lived in New York City for forty years, which would bring him over about 1907, at around twelve. He became a United States citizen and worked as a shipping clerk in the men's clothing business.
 
-      He and Ethel had three children: Ann (born 1922), Fred (1926) and Rhoda (about 1934). He died at home at 1215 Wheeler Avenue in the Bronx on September 2, 1947, at 53, of heart failure, and was buried the next day in Montefiore Cemetery in Queens. A brother of his signed the certificate; the signature looks like "Nat Chasin".
+      He and Ethel had three children: Ann (born 1922), Fred (1926) and Rhoda (about 1934). He died at home at 1215 Wheeler Avenue in the Bronx on September 2, 1947, at 52, of heart failure, and was buried the next day in Montefiore Cemetery in Queens. A brother of his signed the certificate; the signature looks like "Nat Chasin".
 
       The records of his lifetime spell the name Chasin.
     facts:
@@ -672,21 +678,60 @@ people:
     spouses:
       - id: ethel-chasen             # no marriage record found yet; their first child was born in February 1922
 
-  - id: ethel-chasen
-    name: Ethel Chasen
-    birth_name: Anchelowitz          # CHECK: so spelled on Fred's Social Security record; family trees online have Anshelowitz
-    born: c. 1899                    # CHECK: 50 in the 1950 census; online family trees say 1898
+  - id: aaron-anchelowitz
+    name: Aaron Anchelowitz
+    born: c. 1862                    # CHECK: from his age at death, 76
     born_place: Austria
-    deceased: true
+    died: 1938-10-14
+    died_place: Manhattan, New York
     lived:
       - Bronx, New York
+    tagline: Austrian-born electrician who came to New York at about fifty
+    bio: |
+      Ethel's father. He was born in Austria, the son of David Anchelowitz and Anna Rosencrantz, and came to New York about 1913, when he was around fifty. His death certificate gives his trade as electrician, which he followed until 1928.
+
+      His wife Frieda died in 1925. In his last years he lived at 940 Tiffany Street in the Bronx. He died at Bellevue Hospital in Manhattan in the early hours of October 14, 1938, at 76, and was buried the same day in Beth David Cemetery in Elmont, Long Island. A son, Hyman, of the same address, gave the information for the certificate.
+
+      He is taken to be Ethel's father because her Social Security record names her father as Aaron Anshelowitz, and he is the only Aaron of that surname found in the city's death index: an Austrian-born widower in the Bronx who had arrived in the same year as Frieda. No single record names him and Ethel together.
+    facts:
+      - Several other Anchelowitz families in New York are buried in the plot of the Peczenizner society in Mount Zion Cemetery, Queens. That society was for people from Peczeniżyn (now Pechenizhyn, Ukraine), a small town near Kolomyia in Galicia. It is a lead for where the family came from, and not yet more than that.
+    spouses:
+      - id: frieda-bernhard
+
+  - id: frieda-bernhard
+    name: Frieda Bernhard
+    born: c. 1880                    # CHECK: 45 on her death certificate, which would make her 18 when Ethel was born; she may have been older
+    born_place: Austria
+    died: 1925-09-14
+    died_place: Manhattan, New York
+    lived:
+      - Manhattan, New York
+    bio: |
+      Ethel's mother. Ethel's Social Security record gives her mother's maiden name as Frieda Bernhard. Her death certificate, where the family name is written so loosely that the city index has it as "Anishbloitz", says she was born in Austria, the daughter of Emanuel Bernhard and a mother whose name reads something like Helen Rosenoff, and that she had been in New York for twelve years, since about 1913.
+
+      She was a housewife, living at 153 Ludlow Street on the Lower East Side, when she died of appendicitis at St. Mark's Hospital in Manhattan on September 14, 1925, at 45. She was buried the next day in Mount Hebron Cemetery in Queens. Ethel was in her late twenties then, with a three-year-old daughter.
+
+  - id: ethel-chasen
+    name: Ethel Chasen
+    birth_name: Anchelowitz          # so spelled on her father's death certificate and her children's Social Security records; Anshelowitz on her own
+    born: 1898-07-21                 # CHECK: her Social Security record has this day in both 1898 and 1899; her age in the 1950 census, 50, fits 1899
+    born_place: Austria
+    died: 1988-11-03
+    lived:
+      - Bronx, New York
+      - West Palm Beach, Florida
+    parents: [aaron-anchelowitz, frieda-bernhard]
     tagline: Austrian-born sewing machine operator who raised three children in the Bronx
     bio: |
-      Born in Austria about 1899; for a Jewish family at that date "Austria" very likely means Galicia, the Austrian part of Poland, though no record found so far names the town. Her birth name is given as Anchelowitz on her son's Social Security record.
+      Born in Austria on July 21, 1898 (or 1899; her Social Security record has both), the daughter of Aaron Anchelowitz and Frieda Bernhard. For a Jewish family at that date "Austria" very likely means Galicia, the Austrian part of Poland, though no record found so far names the town. Her parents came to New York about 1913, when she was fourteen or so, and she presumably came with them.
 
-      She was widowed in 1947. The 1950 census finds her at 50, a naturalized citizen and head of her household in the Bronx, working as a sewing machine operator, with her son Fred, 23, and her daughter Rhoda, 16, at home. Her elder daughter Ann (later Ann Jaffe, 1922–2007) had already left home.
+      She and Abraham had three children: Ann (later Ann Jaffe, 1922–2007), Fred and Rhoda. She was widowed in 1947. The 1950 census finds her at 50, a naturalized citizen and head of her household in the Bronx, working as a sewing machine operator, with Fred, 23, and Rhoda, 16, at home.
 
-      Her death date and her parents' names have not been found yet.
+      She seems to have married twice more, both times in the Bronx: an Ethel Chasen took out a license to marry Morris Rubin in 1959, and an Ethel Rubin to marry David Brandes in 1970. It was as Ethel Brandes that she died on November 3, 1988, at about 90. Her last address was in West Palm Beach, Florida, the area where her daughter Ann was also living at the end of her life.
+    # CHECK: the two later marriages come from the license index alone, which gives only names
+    # and years; what ties them to her is the Social Security record of Ethel Brandes, born
+    # Anshelowitz in Austria in 1898. Ann's own record gives her mother a second name that the
+    # index prints as "Spuher", which is not explained. Where she is buried has not been found.
 
   - id: fred-chasen
     name: Frederick Chasen
@@ -963,6 +1008,7 @@ places:
 
   # Florida
   Lake Park, Florida: [26.800, -80.066]
+  West Palm Beach, Florida: [26.715, -80.090]
 
   # The West Coast
   San Francisco, California: [37.775, -122.419]
