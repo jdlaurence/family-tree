@@ -60,6 +60,25 @@
 #        later marriages, 1959 and 1970)
 #      • Find a Grave listings for Mount Golda, Montefiore and Beth David cemeteries
 #
+#    Also in December 2026, gaps in the Laurence side (missing birth and death
+#    dates, and the parents of Louis Henry Schutz and his wife Matilda) were
+#    filled in from public records. Like the Chasen side, none of this has been
+#    checked with the family yet:
+#      • New York City Municipal Archives, Historical Vital Records:
+#          marriage, Bronx 1906, no. 1929 — Louis Schutz and Matilda Velten
+#          marriage, Bronx 1905, no. 881 — Frank J. van Achen and Eva Velten (Matilda's sister)
+#          death, Bronx 1944, no. 7160 — Louis Henry Schutz
+#      • Social Security records (death dates for Rodolphe and Annabelle
+#        Laurence and for Louis and Greta Schutz; a birth date for Rodolphe's
+#        father, under the name Rodolphe Antoine Laurence; a birth date for an
+#        Andrew Grabau in New Jersey)
+#      • "Généalogie du Québec et d'Amérique française" (nosorigines.qc.ca), a
+#        volunteer database drawn from the Quebec parish registers: record
+#        2277289, Jean-Baptiste Laurence and Virginie Aubertin, and record
+#        2245250, Paul Blouin and Caroline Mercier
+#      • Find a Grave listings for Hackensack Cemetery, St. Raymond's Old
+#        Cemetery in the Bronx, and Montefiore Cemetery in Queens
+#
 #    The tree shows the direct line only: the ancestors of Anna and J.D. back
 #    to their great-great-great-grandparents, plus the aunts, uncles and
 #    spouses of the most recent generations. The papers record much more (the
@@ -147,13 +166,19 @@ people:
     died: 1932-10-04
     lived:
       - Spring Valley (now Paramus), New Jersey
+    bio: |
+      She and her husband William ran the family's truck farm in Spring Valley and raised eight children there.
+
+      She is probably buried in Hackensack Cemetery, where there is a grave for an "Annie A. K. Haase", born in 1863, who died on October 4, 1932, the day the family papers give for her death.
+    # CHECK: the Hackensack Cemetery grave is from a Find a Grave listing and matches her dates
+    # exactly, but its middle initials (A. K.) are not the ones the Haase outline gives her.
 
   - id: annabelle-haase
     name: Annabelle Laurence
     birth_name: Haase
-    born: 1904-10-06                 # typed 1903 in the Haase outline, corrected by hand to 1904
+    born: 1904-10-06                 # typed 1903 in the Haase outline, corrected by hand to 1904; her Social Security record also has 1903
     born_place: Spring Valley (now Paramus), New Jersey
-    deceased: true
+    died: 1984-11                    # from her Social Security record, which gives only the month
     lived:
       - place: River Edge, New Jersey
         from: 1927
@@ -167,6 +192,8 @@ people:
       The youngest of eight children, she was born, raised and married in her parents' farmhouse in Spring Valley, New Jersey, now part of Paramus. She went to a one-room schoolhouse and then to Hackensack High School.
 
       Her first job was in a law office in Hackensack; she later worked for Public Service, for a publishing company and, after her marriage, for General Foods in New York. From 1934 until 1958 she kept the records and did the secretarial work for her husband's valve company.
+
+      She died in November 1984, when she was living in Lake Park, Florida. Her Social Security record gives her birthday as October 6, 1903, the year first typed in the Haase outline; the family's own papers correct it to 1904.
     facts:
       - To get to high school she rode her bicycle to the trolley car, then took the trolley the rest of the way.
       - As a child she picked beans and weeded on her parents' vegetable farm.
@@ -207,14 +234,21 @@ people:
 
   - id: jean-baptiste-laurence
     name: Jean-Baptiste Laurence
-    deceased: true
-    tagline: Sixth generation of a Quebec line that began in Normandy
+    born: 1824-03-01
+    born_place: Saint-Jude, Quebec
+    died: 1898-01-06
+    died_place: Montreal, Canada
+    tagline: Joiner, and sixth generation of a Quebec line that began in Normandy
     bio: |
-      Married Virginie Aubertin in the 1840s at a place the *Tableau Généalogique* spells "St-Barnadas-du-Sud" (probably Saint-Barnabé-Sud, Quebec). The date is faint on the family's copy: it is the 25th or 26th of April, and the last digit of the year did not print.
+      Born and baptized on March 1, 1824 at Saint-Jude, near Saint-Hyacinthe, Quebec, the son of Jérémie Laurence and Lucie Richard. He was a joiner (*menuisier*) by trade.
+
+      On April 25, 1846, at 22, he married Virginie Aubertin, who was 18, at Saint-Barnabé-Sud, the place the *Tableau Généalogique* spells "St-Barnadas-du-Sud". The date is faint on the family's copy of the tableau; the parish record settles it.
+
+      He died in Montreal, in the parish of Notre-Dame, on January 6, 1898, at 73, and was buried four days later in Notre-Dame-des-Neiges Cemetery.
 
       The *Tableau Généalogique* carries his line back five more generations in Quebec, each recorded by a marriage:
 
-      - his parents, Jérémie Laurence and Marie-Lucie Richard, married at St-Hyacinthe on July 12, 1819
+      - his parents, Jérémie Laurence (1791–1866) and Marie-Lucie Richard (1800–1890), married at St-Hyacinthe on July 12, 1819
       - Marc Lorance-Laurence and Cecile Riel dite L'Irlande, at Lavaltrie on November 19, 1781
       - Jean-Baptiste Lorance and Marie-Josephte Bourdon, at "Lanorie" on November 13, 1747
       - Nicolas Lorance and Marie-Madeleine Migneron, at St-Sulpice on January 24, 1708
@@ -223,26 +257,50 @@ people:
       That first Noël was the son of Noël Lorance and Marie Biat (or Biart) "of Parc D'Anxtot, Normandy, France". The family name was Lorance until Marc's generation.
     spouses:
       - id: virginie-aubertin
-        married: c. 1845             # CHECK: "2? April 184?" on the tableau
+        married: 1846-04-25          # "2? April 184?" on the tableau; the full date is from the Quebec parish-register database
 
   - id: virginie-aubertin
     name: Virginie Aubertin
-    deceased: true
+    born: 1828-01-15
+    born_place: Montreal, Canada
+    died: 1900-11-01
+    died_place: Montreal, Canada
+    bio: |
+      Born in Montreal on January 15, 1828 and baptized the next day at Notre-Dame, the daughter of Edouard Aubertin (1794–1832) and Mary O'Brien (1804–1873). Her father died when she was four. Her mother's surname is the one that is hard to read on the family's copy of the *Tableau Généalogique*, where it looks like "Aubrine".
+
+      She married Jean-Baptiste Laurence at 18, on April 25, 1846. She died in Montreal on November 1, 1900, at 72, nearly three years after him, and was buried on November 5 in Notre-Dame-des-Neiges Cemetery.
 
   - id: paul-blouin
     name: Paul Blouin
+    born: 1836-01-12                 # CHECK: see the note under his bio
+    born_place: Saint-Jean, Île d'Orléans, Quebec
     deceased: true
+    tagline: Carpenter from the Île d'Orléans
+    bio: |
+      A carpenter, born on January 12, 1836 at Saint-Jean on the Île d'Orléans, just below Quebec City, the son of François Blouin (1810–1883) and Catherine Gosselin (1814–1883). He was baptized the next day; his godparents were Georges Genest and Justine Blouin.
+
+      He married Caroline Mercier at Saint-Thomas in Montmagny on November 27, 1860, when he was 24 and she was 20. The Quebec records list four daughters born to them between 1861 and 1866, three of them entered only as "Marie"; Marie-Azélie is probably one of those.
+    # CHECK: the family papers give only the names Paul Blouin and Caroline Mercier. This is the
+    # one couple of those names in the Quebec database (nosorigines.qc.ca, record 2245250), and
+    # their daughters are the right age for a bride of 1888, but no record found so far names
+    # Marie-Azélie as their child.
     spouses:
       - id: caroline-mercier
+        married: 1860-11-27
 
   - id: caroline-mercier
     name: Caroline Mercier
+    born: c. 1840                    # CHECK: 20 at her marriage in November 1860
     deceased: true
+    bio: |
+      The daughter of Jean-Baptiste Mercier (1805–1883) and Perpétue Morin (born 1815). She was 20 when she married Paul Blouin at Saint-Thomas in Montmagny, on the south shore of the St. Lawrence below Quebec City, on November 27, 1860.
 
   - id: adolphe-laurence
     name: Joseph Antoine Adolphe Laurence
     nickname: Rodolphe
     short_name: Adolphe Laurence
+    born: 1866-05-02                 # CHECK: from a Social Security record in the name Rodolphe Antoine Laurence; see his bio
+    born_place: Montreal, Canada
     deceased: true
     lived:
       - Montreal, Canada
@@ -255,10 +313,12 @@ people:
 
       He and Marie-Azélie had six children. In May 1920 the family hired a freight car for their furniture and moved to New Jersey. They rented in Woodbridge for six months, then bought a large house with a tower on Kinderkermack Road in River Edge.
 
-      They were married in the cathedral in Montreal on May 17. The 1983 family chart gives the year as 1888; on the family's faint copy of the *Tableau Généalogique* it could also be read as 1883.
+      They were married in the cathedral in Montreal on May 17. The 1983 family chart gives the year as 1888; on the family's faint copy of the *Tableau Généalogique* it could also be read as 1883. His birth date makes 1888 the likelier reading: in 1883 he would have been 17.
+
+      That birth date, May 2, 1866, in Montreal, comes from a Social Security record in the name Rodolphe Antoine Laurence, son of Jean B. Laurence and Virginia Aubertin. The parents, the birthplace and the name the family called him all match, so the record is taken to be his. If it is, he was still living at the end of 1936 or later, when Social Security numbers were first issued, and had one from New York. When he died has not been found.
     spouses:
       - id: marie-azelie-blouin
-        married: 1888-05-17          # CHECK: the tableau may read 1883
+        married: 1888-05-17          # CHECK: the tableau may read 1883, when he would have been 17
 
   - id: marie-azelie-blouin
     name: Marie-Azélie Blouin        # Blouin on her son Rodolphe's 1902 baptism record; the 1983 chart wrote Plouin
@@ -273,13 +333,15 @@ people:
 
       Her surname was Blouin: the priest wrote "Azélie Blouin" in the register when her son Rodolphe was baptized in 1902. The 1983 family chart has it as Plouin, and the first letter did not print on the family's copy of the *Tableau Généalogique*.
 
+      Her parents, Paul Blouin and Caroline Mercier, seem to be the couple of those names who married at Montmagny in 1860 and had daughters between 1861 and 1866, which would make her in her twenties at her wedding. Her own birth and death dates have not been found.
+
   - id: rodolphe-laurence
     name: Joseph Rodolphe Gabriel Laurence
     nickname: Rudy
     short_name: Rodolphe Laurence
     born: 1902-02-19
     born_place: Montreal, Canada
-    deceased: true
+    died: 1994-01-24                 # from his Social Security record
     lived:
       - place: River Edge, New Jersey
         from: 1920
@@ -294,7 +356,7 @@ people:
 
       In May 1928 he started The Electric Valve Company. In the early thirties, partly because of the Depression, the business "went bad", and around 1934 he began again in the cellar of his house in Cresskill. In 1936 the firm became the R.G. Laurence Company, Incorporated. It later moved to Highwood Avenue in Tenafly and, in 1956, to North Summit Street.
 
-      He retired in 1975 and moved with Annabelle to Lake Park, Florida.
+      He retired in 1975 and moved with Annabelle to Lake Park, Florida. She died in November 1984. He died on January 24, 1994, a few weeks before his ninety-second birthday; his last address was still in Lake Park.
     facts:
       - As a boy he had a Shetland pony "right from the boat", about three feet high, who was "so clever you could talk to him and he would answer."
       - For Paramount's Astoria studio he designed door locks controlled from a panel on the director's lap, to stop people walking onto the set during the first talking pictures.
@@ -323,20 +385,62 @@ people:
   #    family chart notes "Records lost (burned) during war" for the generation
   #    before Andrew Grabau and Bertha Schiller.
 
+  - id: john-schutz
+    name: John Schutz
+    born_place: Germany
+    deceased: true
+    bio: |
+      Louis Henry Schutz's father. He is named on Louis's 1906 marriage certificate and again on his 1944 death certificate, which says he was born in Germany. He and his wife brought Louis to New York as a baby, about 1882 or 1883. His grandson Louis never knew him.
+
+      The handwritten family notes of 2015 put the words "stone cutter", "Bavaria" and "Franken" beside "Grandfather" on the Schutz side. If that grandfather is John, the family came from Franconia, in northern Bavaria.
+    spouses:
+      - id: anna-mary-hart
+
+  - id: anna-mary-hart
+    name: Anna Mary Hart
+    born_place: Germany
+    deceased: true
+    bio: |
+      Louis Henry Schutz's mother. His 1906 marriage certificate gives her maiden name as Mary Hart, and his 1944 death certificate as Anna Mary Hart, born in Germany. According to the family she gave birth to Louis on the ship that brought them to America.
+
+  - id: peter-velten
+    name: Peter Velten
+    deceased: true
+    bio: |
+      Matilda's father, named on her 1906 marriage certificate and on her sister Eva's of 1905. According to his grandson he died before his last child was born. Nothing else has been found about him yet.
+    spouses:
+      - id: eva-stadta
+
+  - id: eva-stadta
+    name: Eva Stadta                 # CHECK: the surname reads "Stadta" on both daughters' marriage certificates; it may be Stadter or Stadler
+    deceased: true
+    bio: |
+      Matilda's mother. Her maiden name is written the same way, something like "Stadta", on the marriage certificates of both her daughters; it may really be Stadter or Stadler. An Anthony of the same surname was a witness at Matilda's wedding.
+
+      Her husband died before their last child was born. Her daughters Eva and Matilda were living on East 152nd and 153rd Streets, in the Melrose section of the Bronx, when they married in 1905 and 1906.
+
   - id: louis-henry-schutz
     name: Louis Henry Schutz
-    born: 1881
-    born_place: at sea, on the ship from Germany to the United States
-    died: 1944
+    born: 1881-08-24                 # from his death certificate; the family papers have only the year
+    born_place: at sea, on the ship from Germany to the United States   # CHECK: the family's account; his death certificate says Germany, his marriage certificate New York
+    died: 1944-07-14
     died_place: Bronx, New York
+    lived:
+      - Bronx, New York
+    parents: [john-schutz, anna-mary-hart]
     tagline: Weaver and inventor, born at sea between Germany and America
     bio: |
-      Born on the ship his parents were taking from Germany to the United States. He was a weaver, and his son remembered him and his wife as "wonderful people". He worked on several inventions for many years.
+      Born on August 24, 1881, on the ship his parents, John Schutz and Anna Mary Hart, were taking from Germany to the United States. That is how his son told it; his death certificate gives his birthplace simply as Germany and says he had lived in New York City for 61 of his 62 years, and his marriage certificate says New York. Whichever it was, he was a New Yorker from infancy.
+
+      He was a weaver, and his son remembered him and his wife as "wonderful people". He worked on several inventions for many years. When he married in 1906 he was a loom fixer living on East 148th Street in the Bronx; at the end of his life he was a weaver for the Consolidated Trimming Company.
+
+      He and Matilda were married at the Church of the Immaculate Conception on East 150th Street in the Bronx on November 5, 1906 (the family chart says 1907), and raised five children. He died at Union Hospital in the Bronx on July 14, 1944, at 62, the day of an operation for cancer of the esophagus. Matilda, of 1036 Pierce Avenue, gave the information for the certificate. He was buried three days later in St. Raymond's Cemetery in the Bronx.
     facts:
       - He designed and patented the bands with ships' names for Navy hats. Before that, the hats had been plain.
+      - His grave is in section 10 of St. Raymond's Old Cemetery in the Bronx. The family notes of 2015 mention a "gravestone in Bronx".
     spouses:
       - id: matilda-velden
-        married: 1907
+        married: 1906-11-05          # marriage certificate, Bronx 1906, no. 1929; the 1983 family chart says 1907
     stories:
       - title: Notes on the Schutz name
         date: 2015-12-26
@@ -349,11 +453,21 @@ people:
           - "Gravestone in Bronx."
 
   - id: matilda-velden
-    name: Matilda Velden
+    name: Matilda Velten             # Velten on her marriage certificate and her sons' Social Security records; the 1983 chart wrote Velden
+    born: c. 1885                    # CHECK: 21 at her marriage in November 1906
     born_place: Bronx, New York
     deceased: true
+    lived:
+      - Bronx, New York
+    parents: [peter-velten, eva-stadta]
     bio: |
-      Born in the Bronx; her father died before his last child was born. She was a housewife, and she and Louis raised five children. Her grandchildren visited her house in the Bronx once a month and on holidays, when there were usually many relatives there.
+      Born in the Bronx about 1885, a daughter of Peter Velten and his wife Eva; her father died before his last child was born. She was a housewife, and she and Louis raised five children. Her grandchildren visited her house in the Bronx once a month and on holidays, when there were usually many relatives there.
+
+      Her surname was Velten: it is spelled that way on her marriage certificate and in the Social Security records of two of her sons. The 1983 family chart has it as Velden.
+
+      In July 1905 she and Louis Schutz, not yet married, were the two witnesses when her sister Eva married Frank J. van Achen at the Church of the Immaculate Conception; Matilda was then living at 573 East 152nd Street. Her own wedding followed in the same church on November 5, 1906, when she was 21 and living at 725 East 153rd Street.
+
+      She was widowed in July 1944, when she was living at 1036 Pierce Avenue in the Bronx. Her death date has not been found. She was living for some years after that, since her grandchildren Lois (born 1941) and Lois's brother (born 1945) remembered the monthly visits to her house.
 
   - id: louis-joseph-schutz
     name: Louis Joseph Schutz
@@ -361,7 +475,7 @@ people:
     short_name: Louis Schutz
     born: 1912-03-27
     born_place: Bronx, New York
-    deceased: true
+    died: 1990-02-10                 # from his Social Security record
     lived:
       - place: Jersey City, New Jersey
         from: 1938
@@ -371,6 +485,8 @@ people:
       One of five children, born in the Bronx and trained as an electrician. Before his marriage he worked for S.J. O'Brien, an electrical and refrigeration company in Manhattan. He then worked in maintenance at the Barbizon Plaza Hotel and as an electrician at Federal Shipbuilding, Margon Corporation and Inland Steel, always with a second job at night while his children were growing up. He retired in 1977.
 
       He and Greta raised a daughter, Lois, and a son born four years after her, in an apartment on Virginia Avenue in Jersey City.
+
+      He died on February 10, 1990, at 77. His last address was in Scotch Plains, New Jersey.
     facts:
       - By his own account he was a "monster" as a child and the "worst kid in the Bronx".
       - All his life he did odd jobs, small and large, for friends, relatives, neighbors and friends of friends, and never charged for them.
@@ -404,6 +520,7 @@ people:
 
   - id: andrew-grabau
     name: Andrew Grabau
+    born: 1877-10-23                 # CHECK: from the Social Security record of an Andrew Grabau with a New Jersey number, born in Germany; nothing else ties it to him
     born_place: East Prussia
     died: 1959
     died_place: Jersey City, New Jersey
@@ -412,6 +529,8 @@ people:
       Born in East Prussia. He came to the United States in search of "wider opportunity", and once he had established himself he sent for the woman he had chosen to be his wife. He worked in chemical plants, and he and Bertha took in boarders until they were able to "move up the hill", away from the waterfront and docks where most of the immigrants lived and worked.
 
       He came to own a building of four apartments on Virginia Avenue in Jersey City. His daughter Greta and her family lived upstairs; he came up for dinner every night until he died in 1959.
+
+      His birthday may have been October 23, 1877: that is the date on the Social Security record of an Andrew Grabau, born in Germany, who got his number in New Jersey. It would make him 29 or 30 when he married and 81 or 82 when he died. The exact day of his death in 1959 has not been found.
     spouses:
       - id: bertha-schiller
         married: 1907
@@ -445,7 +564,7 @@ people:
     short_name: Greta Schutz
     born: 1911-03-21
     born_place: Jersey City, New Jersey
-    deceased: true
+    died: 2008-08-31                 # from her Social Security record
     lived:
       - place: East Prussia
         from: c. 1913
@@ -457,6 +576,8 @@ people:
       Born in Jersey City to immigrants from East Prussia. When she was two and a half her mother took her and her older brother back to Europe, where their mother died of tuberculosis. The two children were raised on their grandparents' farm, through the First World War, until they were old enough to return to their father.
 
       She came back to America at fourteen. She worked as a governess from 1933 to 1938, married Louis Schutz, and looked after the family's four apartments on Virginia Avenue in Jersey City. For many years she volunteered one morning a week in a nursing home, teaching arts and crafts.
+
+      She was widowed in 1990 and lived to be 97. She died on August 31, 2008; her last address was in Stratham, New Hampshire, a few miles from her daughter Lois in Portsmouth.
     facts:
       - She returned to the United States aboard the S.S. Reliance.
       - Her granddaughter Robin, the first grandchild, gave her the name "Mi Mi".
@@ -762,6 +883,9 @@ people:
       Born on July 28, 1933, the elder child of Charles and Matilda Mopsik, and raised in Brooklyn; the 1950 census lists her there with her parents and her brother Stanley.
 
       She married Fred Chasen in Manhattan in 1964. She died on December 7, 1971, at 38, when her children were small, and is buried in Mount Golda Cemetery in South Huntington, Long Island.
+    # CHECK (not shown on the site): the Brooklyn marriage license index has an Arlene Mopsik
+    # and a Robert Schier taking out license no. 4476 in 1959. The index gives only names and
+    # the year, so it is not known whether this is her or whether a wedding followed. Ask the family.
 
   # ── Mopsik ─────────────────────────────────────────────────────────────────
 
@@ -847,7 +971,7 @@ people:
     bio: |
       Born in Brooklyn about 1905, a daughter of Moses Winakor and Mollie Bass. She was 25 and living at 462 Bushwick Avenue when she married Charles Mopsik on April 13, 1931; it was a first marriage for both. Online family trees also call her Tillie.
 
-      She and Charles raised Arlene and Stanley in Brooklyn. Her death date has not been found yet.
+      She and Charles raised Arlene and Stanley in Brooklyn. Her death date has not been found yet: she is not in the Social Security death records under Mopsik, nor in the cemetery listings searched so far.
 
   # ── Winakor ────────────────────────────────────────────────────────────────
 
@@ -869,7 +993,7 @@ people:
 
   - id: moses-winakor
     name: Moses Winakor
-    born: c. 1871                    # CHECK: from his age at death, 69
+    born: 1870-08-05                 # CHECK: from his Find a Grave listing, which does not say where the date comes from; it fits his age at death, 69
     born_place: Russia
     died: 1940-05-06
     died_place: Brooklyn, New York
@@ -881,14 +1005,18 @@ people:
       He and Mollie had several daughters, among them Eva, Matilda and Betty (born in Brooklyn in 1910). He was living at 570 Bushwick Avenue in Brooklyn when he died at Kings County Hospital on May 6, 1940, at 69. His daughter Eva gave the information for the certificate, and he was buried the next day in Montefiore Cemetery in Queens.
     facts:
       - His death certificate gives his occupation in one word, "Musician". What he played is not recorded.
+      - He and Mollie lie side by side in Montefiore Cemetery, Springfield Gardens, Queens, in the plot of the Medgibosh Progressive Solidarity Society (block 97, row 6L, graves 11 and 12). That was a society of people from Medzhybizh, a town in Podolia, now in Ukraine. It is a lead for where the family came from, and not yet more than that.
     spouses:
       - id: mollie-bass
 
   - id: mollie-bass
     name: Mollie Bass
-    deceased: true
+    born: c. 1875                    # CHECK: the year on her Find a Grave listing
+    died: 1953-12-04                 # from her Find a Grave listing (Montefiore Cemetery)
     bio: |
-      Wife of Moses Winakor and mother of Matilda; her maiden name, Bass, is given on Matilda's 1931 marriage certificate and on her daughter Betty's Social Security record. She outlived her husband, who died in 1940. Her own dates have not been found yet.
+      Wife of Moses Winakor and mother of Matilda; her maiden name, Bass, is given on Matilda's 1931 marriage certificate and on her daughter Betty's Social Security record.
+
+      She was born about 1875 and outlived her husband by thirteen years. She died on December 4, 1953, and is buried beside him in Montefiore Cemetery in Queens, in the plot of the Medgibosh Progressive Solidarity Society.
 
   # ── Jeff and Maddie's generation, and their uncle and aunt ─────────────────
 
@@ -1038,7 +1166,17 @@ places:
     note: Jérémie Laurence married Marie-Lucie Richard here on July 12, 1819. See [Jean-Baptiste Laurence](#jean-baptiste-laurence).
   Saint-Barnabé-Sud, Quebec:
     at: [45.728, -72.921]
-    note: Probably where [Jean-Baptiste Laurence](#jean-baptiste-laurence) married Virginie Aubertin in the 1840s. The tableau spells it "St-Barnadas-du-Sud".
+    note: "[Jean-Baptiste Laurence](#jean-baptiste-laurence) married Virginie Aubertin here on April 25, 1846. The tableau spells it \"St-Barnadas-du-Sud\"."
+  Saint-Jude, Quebec:
+    at: [45.767, -72.983]
+    area: Quebec
+  Saint-Jean, Île d'Orléans, Quebec:
+    at: [46.917, -70.897]
+    label: Saint-Jean, Île d'Orléans
+    area: Quebec
+  Montmagny, Quebec:
+    at: [46.981, -70.555]
+    note: Paul Blouin married Caroline Mercier here, in the parish of Saint-Thomas, on November 27, 1860. See [Paul Blouin](#paul-blouin).
   Parc-d'Anxtot, Normandy:
     at: [49.572, 0.392]
     note: Noël Lorance and Marie Biat, the earliest Laurence ancestors in the family papers, were "of Parc D'Anxtot, Normandy, France". Their son Noël married in Quebec in 1673. See [Jean-Baptiste Laurence](#jean-baptiste-laurence).
